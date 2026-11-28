@@ -1557,7 +1557,7 @@
         "texto": {
           "type": "text",
           "settings": {
-            "text": "<p>Devoluciones hasta 30 días: si no te convence, te devolvemos el dinero.</p>",
+            "text": "<p>Devoluciones hasta 30 días. La prenda debe estar sin usar y conservar sus etiquetas. Consulta las condiciones.</p>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
