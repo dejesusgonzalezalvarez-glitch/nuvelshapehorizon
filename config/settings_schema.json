@@ -2134,7 +2134,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Oferta 2ª faja al 50 %. El descuento real lo aplica el descuento automático de Shopify; aquí solo se controla lo que se ve. Al llegar la fecha de fin, todo se oculta solo y la tienda vuelve a 39,90 €."
+        "content": "Oferta 2ª faja al 50 %. El descuento real se configura en Shopify. Este contador puede repetir ciclos de diez días; su renovación no amplía la vigencia del descuento automático. Sin renovación, la oferta visual se oculta al llegar a cero."
       },
       {
         "type": "checkbox",
@@ -2145,9 +2145,16 @@
       {
         "type": "text",
         "id": "nuvel_bf_fin",
-        "label": "Fin de la oferta (fecha y hora ISO)",
+        "label": "Fin del primer ciclo (fecha y hora ISO)",
         "default": "2026-12-09T04:10:00+01:00",
         "info": "Fecha fija con zona horaria ISO. Equivale al 8 de diciembre de 2026 a las 23:10 en Venezuela. Debe coincidir con el fin del descuento automático de Shopify."
+      },
+      {
+        "type": "checkbox",
+        "id": "nuvel_bf_repetir",
+        "label": "Renovar automáticamente cada diez días",
+        "default": true,
+        "info": "Todos los visitantes comparten el ciclo. Mantén vigente el descuento real de Shopify mientras esté activa la promoción."
       },
       {
         "type": "text",
@@ -2215,7 +2222,7 @@
         "type": "text",
         "id": "nuvel_bf_fase3",
         "label": "Subtítulo: menos de 24 h",
-        "default": "Últimas horas: termina hoy a las 23:59"
+        "default": "Quedan menos de 24 horas"
       },
       {
         "type": "text",

@@ -6,13 +6,14 @@
     assign nuvel_bf_end = settings.nuvel_bf_fin | strip
     assign nuvel_bf_end_s = nuvel_bf_end | date: '%s' | plus: 0
     assign nuvel_bf_now_s = 'now' | date: '%s' | plus: 0
-    if nuvel_bf_end_s > nuvel_bf_now_s
+    if nuvel_bf_end_s > nuvel_bf_now_s or settings.nuvel_bf_repetir
       assign nuvel_bf_state = 'on'
     endif
   endif
 -%}
 <html
   data-nuvel-bf="{{ nuvel_bf_state }}"
+  {% if settings.nuvel_bf_repetir %}data-nuvel-bf-cycle-ms="864000000"{% endif %}
   {% if nuvel_bf_end != blank %}data-nuvel-bf-end="{{ nuvel_bf_end | escape }}"{% endif %}
   style="--nuvel-bf-gold: {{ settings.nuvel_bf_dorado | default: '#8A6F4A' }}; --nuvel-bf-red: {{ settings.nuvel_bf_rojo | default: '#B3261E' }};"
   {% if request.design_mode %}

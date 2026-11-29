@@ -1,10 +1,11 @@
 // Cuenta atrás Black Friday Nuvel.
-// Se calcula SIEMPRE contra la fecha fija de <html data-nuvel-bf-end>: no se reinicia por visita, cookie ni almacenamiento.
-// Fases: p1 (> 48 h), p2 (24-48 h), p3 (< 24 h), p4 (< 1 h). Al llegar a cero: data-nuvel-bf="off" y todo se oculta.
+// Todos los visitantes comparten el mismo ciclo; no se reinicia por visita ni cookie.
+// Con renovación activa, al llegar a cero empieza el siguiente ciclo de diez días.
 (() => {
   const root = document.documentElement;
   const raw = root.dataset.nuvelBfEnd || '';
-  const end = /^\d+$/.test(raw) ? Number(raw) : Date.parse(raw);
+  let end = /^\d+$/.test(raw) ? Number(raw) : Date.parse(raw);
+  const cycleMs = Number(root.dataset.nuvelBfCycleMs) || 0;
   const hasCountdown = Number.isFinite(end);
   if (!hasCountdown) root.dataset.nuvelBf = 'off';
 
@@ -63,14 +64,20 @@
   }
 
   function tick() {
-    const seconds = Math.ceil((end - Date.now()) / 1000);
+    const now = Date.now();
+    if (cycleMs > 0 && end <= now) {
+      end += (Math.floor((now - end) / cycleMs) + 1) * cycleMs;
+      root.dataset.nuvelBfEnd = String(end);
+      document.dispatchEvent(new CustomEvent('nuvel-bf:renew'));
+    }
+    const seconds = Math.ceil((end - now) / 1000);
     if (seconds <= 0) return finish();
     if (root.dataset.nuvelBf !== 'on') root.dataset.nuvelBf = 'on';
     render(seconds);
   }
 
   function start() {
-    if (timer || root.dataset.nuvelBf === 'off' && end <= Date.now()) return;
+    if (timer || root.dataset.nuvelBf === 'off' && end <= Date.now() && cycleMs <= 0) return;
     tick();
     if (root.dataset.nuvelBf === 'on') timer = setInterval(tick, 1000);
   }

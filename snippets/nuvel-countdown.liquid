@@ -1,7 +1,7 @@
 {%- comment -%}
   Cuenta atrás Black Friday Nuvel (única para toda la tienda).
-  Se calcula siempre contra la fecha fija settings.nuvel_bf_fin: no se reinicia por visita, cookie ni almacenamiento.
-  Al llegar a cero, assets/nuvel-countdown.js pone data-nuvel-bf="off" en <html> y todo lo marcado con data-bf-only se oculta.
+  settings.nuvel_bf_fin ancla el ciclo compartido. Con renovación activa, se repite cada diez días.
+  Sin renovación, al llegar a cero se oculta la oferta.
 
   Parámetros:
   - version: 'grande' | 'barra' | 'carrito' | 'movil'
@@ -28,16 +28,21 @@
     data-bf-only
     data-version="{{ version }}"
     {% if version == 'grande' -%}
+      {% if settings.nuvel_bf_repetir %}
+      data-f1="Este ciclo se renueva en" data-f2="Este ciclo se renueva en" data-f3="Este ciclo se renueva en" data-f4="Este ciclo se renueva en"
+      {% else %}
       data-f1="{{ settings.nuvel_bf_fase1 | escape }}"
       data-f2="{{ settings.nuvel_bf_fase2 | escape }}"
       data-f3="{{ settings.nuvel_bf_fase3 | escape }}"
       data-f4="{{ settings.nuvel_bf_fase4 | escape }}"
+      {% endif %}
     {%- endif %}
   >
     {%- case version -%}
       {%- when 'grande' -%}
         <p class="nbf__title">{{ settings.nuvel_bf_titulo }}</p>
-        <p class="nbf__sub" data-nbf-title>{{ settings.nuvel_bf_fase1 | escape }}</p>
+        <p class="nbf__sub" data-nbf-title>{% if settings.nuvel_bf_repetir %}Este ciclo se renueva en{% else %}{{ settings.nuvel_bf_fase1 | escape }}{% endif %}</p>
+        {% if settings.nuvel_bf_repetir %}<p class="nbf__sub">Renovación automática cada 10 días.</p>{% endif %}
         <span class="visually-hidden" role="timer" aria-live="off" data-nbf-timer></span>
         <div class="nbf__clock-row" aria-hidden="true">
           <div class="nbf__unit nbf__col--d"><span class="nbf__tile" data-u="d">00</span><span class="nbf__lab">{{ 'nuvel.black_friday.dias' | t }}</span></div>
@@ -49,10 +54,10 @@
           <div class="nbf__unit"><span class="nbf__tile nbf__tile--s" data-u="s">00</span><span class="nbf__lab">{{ 'nuvel.black_friday.segundos' | t }}</span></div>
         </div>
       {%- when 'barra' -%}
-        <span class="nbf__lead">{{ settings.nuvel_bf_barra | escape }}</span>
+        <span class="nbf__lead">{% if settings.nuvel_bf_repetir %}2.ª FAJA AL 50 % · CICLO RENOVABLE{% else %}{{ settings.nuvel_bf_barra | escape }}{% endif %}</span>
         <strong class="nbf__clock" data-nbf-compact></strong>
       {%- when 'carrito' -%}
-        <span class="nbf__lead">{{ settings.nuvel_bf_carrito | escape }}</span>
+        <span class="nbf__lead">{% if settings.nuvel_bf_repetir %}Ciclo promocional · se renueva en{% else %}{{ settings.nuvel_bf_carrito | escape }}{% endif %}</span>
         <strong class="nbf__clock" data-nbf-clock></strong>
       {%- when 'movil' -%}
         <strong class="nbf__clock" data-nbf-compact></strong>
