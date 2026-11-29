@@ -947,7 +947,7 @@
                 "texto": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Pensada para no enrollarse ni molestar.</p>",
+                    "text": "<p>Tejido flexible y tirantes ajustables para adaptar la prenda.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -1444,16 +1444,16 @@
         "punto_2": {
           "type": "punto",
           "settings": {
-            "titulo": "No se enrolla",
-            "texto": "Compresión suave que aguanta todo el día sin molestar.",
+            "titulo": "Tirantes ajustables",
+            "texto": "Regula el largo de los tirantes para adaptar el ajuste.",
             "enlace": ""
           }
         },
         "punto_3": {
           "type": "punto",
           "settings": {
-            "titulo": "Resiste lavados",
-            "texto": "No pierde la forma ni la compresión al primer lavado.",
+            "titulo": "Cuida tu prenda",
+            "texto": "Sigue las indicaciones de lavado de la etiqueta.",
             "enlace": ""
           }
         },
