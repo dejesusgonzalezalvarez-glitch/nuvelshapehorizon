@@ -1,5 +1,4 @@
-{% comment %}Display product review data only; the sample catalog is not a verified review source.{% endcomment %}
-{% assign source = '' %}
+{% capture source %}{% render 'nuvel-resenas-catalogo', product: product %}{% endcapture %}
 {% if product != blank %}
 {% liquid
   assign rows = source | strip | split: '~~'
