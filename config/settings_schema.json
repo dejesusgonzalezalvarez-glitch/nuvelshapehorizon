@@ -2146,8 +2146,8 @@
         "type": "text",
         "id": "nuvel_bf_fin",
         "label": "Fin de la oferta (fecha y hora ISO)",
-        "default": "2026-12-01T23:59:00+01:00",
-        "info": "Formato 2026-12-01T23:59:00+01:00 (hora de Madrid). Debe coincidir con el fin del descuento automático de Shopify."
+        "default": "2026-12-09T04:10:00+01:00",
+        "info": "Fecha fija con zona horaria ISO. Equivale al 8 de diciembre de 2026 a las 23:10 en Venezuela. Debe coincidir con el fin del descuento automático de Shopify."
       },
       {
         "type": "text",
