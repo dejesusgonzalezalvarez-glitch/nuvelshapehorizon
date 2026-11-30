@@ -37,6 +37,8 @@
 {% capture cards %}
   {% assign rendered = 0 %}
   {% for kind in (1..3) %}
+    {% comment %}Keep only the one- and two-faja offers until companion availability is confirmed.{% endcomment %}
+    {% if product.handle == 'faja-moldeadora-invisible-nuvel' %}{% break %}{% endif %}
     {% liquid
       assign qty = 2
       assign pack = duo

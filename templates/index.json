@@ -532,6 +532,7 @@
     },
     "combinala": {
       "type": "product-recommendations",
+      "disabled": true,
       "blocks": {
         "text_cbcgyb": {
           "type": "text",
@@ -1235,6 +1236,7 @@
     },
     "catalogo": {
       "type": "product-list",
+      "disabled": true,
       "blocks": {
         "static-header": {
           "type": "_product-list-content",

@@ -326,6 +326,7 @@
     },
     "product_recommendations_qggXJq": {
       "type": "product-recommendations",
+      "disabled": true,
       "blocks": {
         "text_cbcgyb": {
           "type": "text",
