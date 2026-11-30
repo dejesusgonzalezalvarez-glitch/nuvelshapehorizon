@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-30",
+  "mode": "built-in image_gen",
+  "reference": "assets/producto-frente.jpg (user supplied)",
+  "common_constraints": "Preserve the adult models' identity, natural proportions, pose, scene and lighting. Replace only the black garment to match the new rounded scoop neckline, adjustable straps, matte smooth fabric, no underwire outlines and full-brief coverage. No added text.",
+  "outputs": [
+    {
+      "file": "assets/nuvel-hover-faja.webp",
+      "prompt": "Front model on a white background, neutral standing full-length pose. Match new full-brief black garment. Preserve original face, hair, body and pose."
+    },
+    {
+      "file": "assets/nuvel-faja-modelo-espalda.webp",
+      "prompt": "Three-quarter rear model on white background. Match rounded scoop back and adjustable straps, full brief coverage, no thong. Preserve model and original rear pose."
+    },
+    {
+      "file": "assets/producto-espalda.jpg",
+      "prompt": "Product-only matching rear view of the new garment: full brief coverage, smooth matte black fabric, adjustable straps, white background and centered vertical composition."
+    },
+    {
+      "file": "assets/nuvel-catalogo-faja-ugc-1.webp",
+      "prompt": "Preserve red-haired adult model, entryway, plants, tote, sneakers, white shirt and trousers. Replace only black bodysuit worn over shirt and tucked into trousers."
+    },
+    {
+      "file": "assets/nuvel-catalogo-faja-ugc-2.webp",
+      "prompt": "Preserve adult Black model, braids, natural curvy body, standing pose and bedroom window setting. Replace only bodysuit with new full-brief style."
+    },
+    {
+      "file": "assets/nuvel-catalogo-faja-estudio-1.webp",
+      "prompt": "Preserve adult East Asian model, bob haircut, white shirt, black trousers and shoes on white studio background. Replace only visible bodysuit torso with new round neckline and straps."
+    },
+    {
+      "file": "assets/nuvel-catalogo-faja-estudio-2.webp",
+      "prompt": "Preserve adult mature blonde model, body proportions, three-quarter front standing pose and white background. Replace bodysuit with new full-brief black reference."
+    }
+  ]
+}
