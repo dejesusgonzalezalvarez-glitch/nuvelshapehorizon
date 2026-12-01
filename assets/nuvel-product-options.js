@@ -29,6 +29,7 @@ class NuvelProductOptions extends HTMLElement {
   disconnectedCallback() {
     this.observer.disconnect();
     this.mediaObserver.disconnect();
+    this.cancelMediaReveal?.();
     cancelAnimationFrame(this.mediaFrame);
     window.removeEventListener('resize', this.syncCutMediaOnResize);
   }
@@ -68,6 +69,22 @@ class NuvelProductOptions extends HTMLElement {
       const slides = Array.from(slideshow.querySelectorAll('slideshow-slide'));
       const index = slides.findIndex(slide => fileFor(slide) === front);
       if (index >= 0) {
+        this.cancelMediaReveal?.();
+        const align = () => {
+          if (!slideshow.isConnected || gallery.dataset.nuvelCut !== style) return;
+          const scroller = slideshow.querySelector('slideshow-slides');
+          const slide = slides[index];
+          if (!scroller || !slide) return;
+          const offset = slide.getBoundingClientRect().left - scroller.getBoundingClientRect().left;
+          if (Math.abs(offset) > 1) scroller.scrollTo({left:scroller.scrollLeft + offset, behavior:'instant'});
+        };
+        const cancel = () => {
+          clearTimeout(timer);
+          gallery.removeEventListener('pointerdown', cancel);
+        };
+        const timer = setTimeout(() => { align(); cancel(); }, 600);
+        this.cancelMediaReveal = cancel;
+        gallery.addEventListener('pointerdown', cancel, {once:true});
         if (typeof slideshow.select === 'function') slideshow.select(index, undefined, {animate:scroll});
         else customElements.whenDefined('slideshow-component').then(() => {
           if (this.isConnected) slideshow.select(index, undefined, {animate:scroll});
