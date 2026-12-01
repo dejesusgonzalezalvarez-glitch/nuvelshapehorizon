@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-30",
+  "tool": "built-in image_gen",
+  "reference": "Black Sculpted Shapewear Bodysuit.png supplied by user",
+  "images": [
+    {
+      "file": "assets/nuvel-tecnica-bodysuit.webp",
+      "prompt": "Edit the infographic in image 1, preserving its white background, clean black Spanish typography, spacing, layout, three circular zoom details and subtle callout lines. Image 2 is the EXACT NEW bodysuit, which must replace EVERY old garment view and every fabric/strap close-up in image 1. Use its continuous rounded scoop neckline, soft knit bust shaping with no underwire, medium adjustable black straps and rectangular silver sliders, smooth matte black one-piece full-brief body. No hard bra cups, no deep V neck, no front opening. Keep exact Spanish texts: headline 'DISEÑADA PARA SENTIRSE CÓMODA'; detail labels 'Tejido flexible', 'Tirantes ajustables', 'Compresión suave'; small closing line 'Diseño pensado para acompañarte durante el día'. Avoid extra claims, text or logo. Technical ecommerce photograph composite, square canvas, legible text, no person. ONE finished infographic.",
+      "generated_file": "exec-1150ee37-e8af-4d34-a27b-1375a5114feb.png"
+    },
+    {
+      "file": "assets/nuvel-tecnica-detalles.webp",
+      "prompt": "Edit the infographic in image 1. Preserve its white background, elegant black Spanish typography, big garment centered, three circular zoom callouts and clear connecting lines. Image 2 is the EXACT replacement garment: EVERY product view must match its new continuous rounded scoop neckline, smooth matte black fabric, no underwire cups, medium black adjustable straps with rectangular silver sliders, one-piece full-brief body and no front buttons. Replace old text 'Copas con forma definida' with exact text 'Escote redondo', and connect that detail to the new rounded neckline rather than a molded cup. Keep headline exactly 'CADA DETALLE TIENE SU FUNCIÓN'. Other exact labels: 'Tirantes ajustables' and 'Diseño de una sola pieza'. Show neckline fabric detail, slider detail and lower one-piece fabric detail. No molded cup inset, hard cup seams or underwire. Square technical ecommerce infographic, no model, no extra text or logos. ONE finished image.",
+      "generated_file": "exec-23d878c3-a950-40b2-a547-569a5c268697.png"
+    }
+  ]
+}

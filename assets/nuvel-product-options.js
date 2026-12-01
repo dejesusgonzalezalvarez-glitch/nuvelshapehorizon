@@ -17,9 +17,64 @@ class NuvelProductOptions extends HTMLElement {
       if (records.some(r => !this.querySelector('[data-options-ui]')?.contains(r.target))) this.draw();
     });
     this.observer.observe(this, {subtree:true, childList:true, attributes:true, attributeFilter:['selected','disabled']});
+    this.mediaObserver = new MutationObserver(() => {
+      cancelAnimationFrame(this.mediaFrame);
+      this.mediaFrame = requestAnimationFrame(() => this.syncCutMedia());
+    });
+    const product = this.closest('product-component');
+    if (product) this.mediaObserver.observe(product, {subtree:true, childList:true});
+    window.addEventListener('resize', this.syncCutMediaOnResize);
     this.draw();
   }
-  disconnectedCallback() { this.observer.disconnect(); }
+  disconnectedCallback() {
+    this.observer.disconnect();
+    this.mediaObserver.disconnect();
+    cancelAnimationFrame(this.mediaFrame);
+    window.removeEventListener('resize', this.syncCutMediaOnResize);
+  }
+
+  syncCutMediaOnResize = () => this.syncCutMedia();
+
+  syncCutMedia(style, {scroll = false} = {}) {
+    if (this.dataset.productHandle !== 'faja-moldeadora-invisible-nuvel') return;
+    if (!style) {
+      const raw = this.querySelector('select')?.selectedOptions[0]?.dataset.raw || '';
+      style = /\bt back\b/i.test(raw) ? 'Tanga' : /\btriangle\b/i.test(raw) ? 'Braguita' : '';
+    }
+    if (!style) return;
+    const gallery = this.closest('product-component')?.querySelector('media-gallery');
+    if (!gallery) return;
+    const thong = new Set(['nuvel-tanga-negro-frente.png', 'nuvel-modelo-tanga-frente.png', 'nuvel-corte-tanga-negro.png', 'nuvel-modelo-corte-tanga-negro.png']);
+    const front = style === 'Tanga' ? 'nuvel-tanga-negro-frente.png' : 'producto-frente.jpg';
+    const fileFor = node => node.querySelector('img[data-nuvel-file]')?.dataset.nuvelFile;
+    const grid = gallery.querySelector('.media-gallery__grid');
+    if (grid) {
+      for (const item of grid.children) {
+        const file = fileFor(item);
+        if (file) item.style.order = (thong.has(file) === (style === 'Tanga')) ? '0' : '1';
+      }
+    }
+    const slideshow = gallery.querySelector('slideshow-component');
+    const visibleSlideshow = slideshow && slideshow.getClientRects().length > 0;
+    const layout = visibleSlideshow ? 'carousel' : 'grid';
+    const changed = gallery.dataset.nuvelCut !== style || gallery.dataset.nuvelCutLayout !== layout;
+    gallery.dataset.nuvelCut = style;
+    gallery.dataset.nuvelCutLayout = layout;
+    if (visibleSlideshow && (changed || scroll)) {
+      const slides = Array.from(slideshow.querySelectorAll('slideshow-slide'));
+      const index = slides.findIndex(slide => fileFor(slide) === front);
+      if (index >= 0) {
+        if (typeof slideshow.select === 'function') slideshow.select(index, undefined, {animate:false});
+        else customElements.whenDefined('slideshow-component').then(() => {
+          if (this.isConnected) slideshow.select(index, undefined, {animate:false});
+        });
+      }
+    }
+    if (scroll) {
+      gallery.style.scrollMarginTop = 'calc(var(--header-height, 80px) + 16px)';
+      gallery.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block:'start'});
+    }
+  }
 
   draw() {
     const select = this.querySelector('select');
@@ -76,6 +131,7 @@ class NuvelProductOptions extends HTMLElement {
           select.value = next.option.value;
           select.dispatchEvent(new Event('change',{bubbles:true}));
           this.draw();
+          if (next.style !== current.style) this.syncCutMedia(next.style, {scroll:true});
         });
         wrap.append(input,face);
         box.append(wrap);
@@ -94,6 +150,7 @@ class NuvelProductOptions extends HTMLElement {
     const sizes = [...new Set(colorItems.filter(item => item.style === current.style).map(item => item.size))].sort((a,b) => (sizeOrder.includes(a)?sizeOrder.indexOf(a):99)-(sizeOrder.includes(b)?sizeOrder.indexOf(b):99));
     group('Talla',sizes,current.size,(item,v) => item.lot === current.lot && item.color === current.color && item.style === current.style && item.size === v);
     if (focusKey) Array.from(ui.querySelectorAll('input')).find(el => el.dataset.key === focusKey)?.focus({preventScroll:true});
+    this.syncCutMedia(current.style);
   }
 }
 if (!customElements.get('nuvel-product-options')) customElements.define('nuvel-product-options', NuvelProductOptions);

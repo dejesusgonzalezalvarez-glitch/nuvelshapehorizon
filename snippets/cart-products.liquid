@@ -180,6 +180,10 @@
                       style="--ratio:{{ ratio }};"
                     >
                       {%- capture nuvel_file -%}{% render 'nuvel-photo-file', image: item.image, owner: item.product %}{%- endcapture -%}
+                      {% if item.product.handle == 'faja-moldeadora-invisible-nuvel' %}
+                        {% assign nuvel_file = 'producto-frente.jpg' %}
+                        {% if item.variant.option1 contains 'T Back' %}{% assign nuvel_file = 'nuvel-tanga-negro-frente.png' %}{% endif %}
+                      {% endif %}
                       {% if nuvel_file != blank %}
                         {% render 'nuvel-photo', file: nuvel_file, alt: item.product.title, class: 'cart-items__media-image border-style', style: border_override %}
                       {% else %}
@@ -249,7 +253,7 @@
                             <div class="cart-items__variant">
                               <dt class="visually-hidden">{{ option.name }}:</dt>
                               <dd>
-                                {{- option.value -}}
+                                {%- render 'nuvel-opcion', value: option.value -%}
                                 {%- if forloop.last != true %},&nbsp;{% endif -%}
                               </dd>
                             </div>

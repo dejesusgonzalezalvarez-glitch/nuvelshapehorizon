@@ -31,6 +31,7 @@
       <span class="nbf-offer__price">{{ two_offer | money }} <s>{{ two_regular | money }}</s></span>
       <span class="nbf-offer__save">{{ settings.nuvel_bf_ahorras | escape }} {{ saving | money }}</span>
     </label>
+    <small class="nbf-offer__terms">Oferta válida para una segunda faja por pedido.</small>
   </fieldset>
   {%- if settings.nuvel_bf_en_movil -%}
     <div class="nbf-sticky" data-bf-only data-nbf-sticky data-form="{{ form_id }}">
@@ -198,6 +199,10 @@
   .nbf-stack.is-pack .buy-buttons-block .quantity-selector-wrapper {
     display: none !important;
   }
+  .nbf-stack:not(.nbf-stack--normal) .buy-buttons-block .quantity-selector-wrapper {
+    display: none !important;
+  }
+  .nbf-stack .nbf-offer__terms { order: 7; font-size: .8rem; color: #555; }
   /* Con un pack marcado, PayPal sigue visible: una capa encima añade el pack y lleva al pago */
   .nbf-stack .accelerated-checkout-block {
     position: relative;
