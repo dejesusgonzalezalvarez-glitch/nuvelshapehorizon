@@ -204,6 +204,18 @@
     assign slideshow_class = 'product-media-gallery__slideshow--single-media slideshow--single-media'
     assign render_slideshow_arrows = false
   endif
+  assign nuvel_initial_slide = 0
+  if selected_product.handle == 'faja-moldeadora-invisible-nuvel' and selected_product.selected_or_first_available_variant.option1 contains 'T Back'
+    for medium in sorted_media
+      capture display_file
+        render 'nuvel-photo-file', image: medium.preview_image, owner: selected_product, studio_gallery: true
+      endcapture
+      if display_file == 'nuvel-tanga-negro-frente.png'
+        assign nuvel_initial_slide = forloop.index0
+        break
+      endif
+    endfor
+  endif
   assign has_image_drop = sorted_media | has: 'media_type', 'image'
 
   # Determine if we're in single column mode (carousel or grid with one column)
@@ -563,6 +575,7 @@
 
     {% render 'slideshow',
       ref: 'slideshow',
+      initial_slide: nuvel_initial_slide,
       class: slideshow_class,
       slides: slides,
       slide_count: sorted_media.size,

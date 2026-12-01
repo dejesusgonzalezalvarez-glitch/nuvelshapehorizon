@@ -44,6 +44,10 @@ class NuvelProductOptions extends HTMLElement {
     if (!style) return;
     const gallery = this.closest('product-component')?.querySelector('media-gallery');
     if (!gallery) return;
+    if (scroll) {
+      gallery.style.scrollMarginTop = 'calc(var(--header-height, 80px) + 16px)';
+      gallery.scrollIntoView({behavior:'instant', block:'start'});
+    }
     const thong = new Set(['nuvel-tanga-negro-frente.png', 'nuvel-modelo-tanga-frente.png', 'nuvel-corte-tanga-negro.png', 'nuvel-modelo-corte-tanga-negro.png']);
     const front = style === 'Tanga' ? 'nuvel-tanga-negro-frente.png' : 'producto-frente.jpg';
     const fileFor = node => node.querySelector('img[data-nuvel-file]')?.dataset.nuvelFile;
@@ -66,15 +70,14 @@ class NuvelProductOptions extends HTMLElement {
       if (index >= 0) {
         // Preserve the selected cut when the native gallery finishes initializing.
         slideshow.setAttribute('initial-slide', String(index));
+        if (scroll) requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (slideshow.isConnected && typeof slideshow.select === 'function') slideshow.select(index, undefined, {animate:false});
+        }));
         if (typeof slideshow.select === 'function') slideshow.select(index, undefined, {animate:false});
         else customElements.whenDefined('slideshow-component').then(() => {
           if (this.isConnected) slideshow.select(index, undefined, {animate:false});
         });
       }
-    }
-    if (scroll) {
-      gallery.style.scrollMarginTop = 'calc(var(--header-height, 80px) + 16px)';
-      gallery.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block:'start'});
     }
   }
 
