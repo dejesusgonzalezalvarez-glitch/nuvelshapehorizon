@@ -54,7 +54,7 @@
       {%- unless cart.empty? -%}
         <div class="cart-page__summary">
           {%- content_for 'block', id: 'cart-page-summary', type: '_cart-summary' -%}
-          {% render 'nuvel-completa-pedido' %}
+          {% comment %}Complementos ocultos hasta confirmar disponibilidad del proveedor.{% endcomment %}
         </div>
       {%- endunless -%}
 
