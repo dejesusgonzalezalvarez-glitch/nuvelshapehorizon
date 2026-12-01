@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-30",
+  "tool": "built-in image_gen",
+  "images": [
+    {
+      "file": "assets/nuvel-tanga-negro-frente.png",
+      "view": "Tanga · Frente",
+      "prompt": "Use case: precise-object-edit. Neutral ecommerce product-only clothing photo. Image 1 is the old FRONT view of a black THONG-cut shapewear bodysuit to update; image 2 is the exact new FRONT garment design reference. Produce the FRONT view of the thong version, keeping the new garment's black matte finely knit fabric, continuous gently rounded FRONT scoop neckline, shaped bust knit from image 2 without separate underwire cups, medium-width adjustable straps and silver rectangular sliders. IMPORTANT: This is FRONT, not rear: retain enough fabric at the chest and the broad front abdominal panel, no deep back neckline. The visible front crotch is a modest broad front panel; the narrow thong rear strip is behind and is not the main front shape. Same shoulder strap proportions and waist as image 2, no front buttons or corset seams. Pure white background, centered entire single garment with equal margins and unclipped straps, square canvas matching the original gallery, soft faint shadow, realistic commercial photograph. No person, no mannequin, no text, logo, captions, arrows, collage or inset. ONE finished front garment photo."
+    },
+    {
+      "file": "assets/nuvel-corte-tanga-negro.png",
+      "view": "Tanga · Detrás",
+      "prompt": "Use case: precise-object-edit. Ecommerce product-only garment photo. Image 1 is the edit target: REAR view of a black THONG shapewear bodysuit. Image 2 is the updated garment's full-brief REAR reference for fabric, hardware and back neckline. Image 3 is the updated garment FRONT reference. Update image 1 so its upper torso, matte finely knit black fabric, rounded scoop back neckline, medium-width adjustable straps and small rectangular silver sliders match the new design in images 2 and 3. IMPORTANT: keep the NARROW THONG rear bottom from image 1, with the tapered central rear strip that leaves the buttocks uncovered. Do NOT copy the full-brief bottom of image 2. Make a clear authentic rear garment view, no front bust cups or fake bra seams on back. Symmetrical upright straps, naturally shaped waist, clean continuous side edges, narrow tapered thong strip ending neatly. Pure white seamless background, centered full garment, no clipped straps, soft minimal shadow, balanced white margins, square composition to match the original gallery asset. ONE black garment, no model or mannequin. No text, captions, logo, watermark, arrows, collage or inset. This is a neutral commercial product image."
+    }
+  ]
+}
