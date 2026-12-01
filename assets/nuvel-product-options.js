@@ -64,6 +64,8 @@ class NuvelProductOptions extends HTMLElement {
       const slides = Array.from(slideshow.querySelectorAll('slideshow-slide'));
       const index = slides.findIndex(slide => fileFor(slide) === front);
       if (index >= 0) {
+        // Preserve the selected cut when the native gallery finishes initializing.
+        slideshow.setAttribute('initial-slide', String(index));
         if (typeof slideshow.select === 'function') slideshow.select(index, undefined, {animate:false});
         else customElements.whenDefined('slideshow-component').then(() => {
           if (this.isConnected) slideshow.select(index, undefined, {animate:false});
