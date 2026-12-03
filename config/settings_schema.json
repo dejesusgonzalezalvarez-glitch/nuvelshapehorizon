@@ -2336,7 +2336,7 @@
       "id": "nuvel_new_packs_enabled",
       "label": "Activar nuevos packs promocionales",
       "info": "Activar después de configurar y comprobar los tres descuentos de Shopify.",
-      "default": false
+      "default": true
     }
   ]
 }
