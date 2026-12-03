@@ -2125,7 +2125,7 @@
         "type": "text",
         "id": "nuvel_oferta_entrega",
         "label": "Microtexto junto al botón de compra",
-        "default": "Entrega en España peninsular y Baleares: 7-15 días laborables · Devoluciones hasta 30 días, según condiciones"
+        "default": "Entrega en España peninsular y Baleares: 7–12 días desde la compra · Devoluciones hasta 30 días, según condiciones"
       }
     ]
   },
