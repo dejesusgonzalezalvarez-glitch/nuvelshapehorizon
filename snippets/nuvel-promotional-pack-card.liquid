@@ -1,0 +1,41 @@
+{% assign unavailable = false %}
+{% capture choices %}
+  {% for position in (1..pieces) %}
+    {% assign item = product %}
+    {% if position == 2 and second != blank %}{% assign item = second %}{% endif %}
+    {% if position == 3 and third != blank %}{% assign item = third %}{% endif %}
+    {% if position == 4 %}{% assign item = fourth %}{% endif %}
+    {% assign has_variant = false %}
+    <label>{{ item.title | escape }}{% if second == blank %} · Unidad {{ position }}{% endif %}
+      <select aria-label="{{ item.title | escape }} · unidad {{ position }}">
+        {% for variant in item.variants %}
+          {% unless variant.available %}{% continue %}{% endunless %}
+          {% if variant.title contains '3XL' or variant.title contains 'XXXL' %}{% continue %}{% endif %}
+          {% assign has_variant = true %}
+          <option value="{{ variant.id }}" data-price="{{ variant.price }}">{% render 'nuvel-opcion', value: variant.title %}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {% unless has_variant %}{% assign unavailable = true %}{% endunless %}
+  {% endfor %}
+{% endcapture %}
+{% unless unavailable %}
+  <div class="nv-kind-{{ kind }}" data-promo-pack data-code="{{ code }}" data-price="{{ offer }}" data-label="{{ title | escape }}">
+    <label class="nv-pack">
+      <input type="radio" name="id" value="promo-{{ kind }}" data-price="{{ offer | money | escape }}" data-promotional>
+      <span class="nv-thumbs">{% render 'nuvel-pack-foto', product: product %}{% assign photo2 = second | default: product %}{% render 'nuvel-pack-foto', product: photo2 %}{% assign photo3 = third | default: product %}{% render 'nuvel-pack-foto', product: photo3 %}{% if fourth != blank %}{% render 'nuvel-pack-foto', product: fourth %}{% endif %}</span>
+      <span><strong>{{ title | escape }}</strong><span class="nv-meta">{{ pieces }} prendas</span><span class="nv-save">Ahorras {{ separate | minus: offer | money }}</span></span>
+      <span class="nv-price">{{ offer | money }}<s>{{ separate | money }}</s></span>
+    </label>
+    <details class="nv-pack-sizes"><summary>Elegir opciones de cada prenda</summary>{{ choices }}</details>
+  </div>
+{% endunless %}
+{% stylesheet %}
+  [data-promo-pack] { width:100%; min-width:0; }
+  [data-promo-pack] .nv-price s { display:block; color:#666; font-size:12px; font-weight:400; }
+  .nbf-stack nuvel-pack-action > form > [data-promo-pack].nv-kind-1 { order:7; }
+  .nbf-stack nuvel-pack-action > form > [data-promo-pack].nv-kind-2 { order:8; }
+  .nbf-stack nuvel-pack-action > form > [data-promo-pack].nv-kind-3 { order:9; }
+  .nbf-stack:has([data-promo-pack]) .buy-buttons-block > product-form-component { order:11; }
+  .nbf-stack:has([data-promo-pack]) .buy-buttons-block > .nuvel-entrega { order:12; }
+{% endstylesheet %}

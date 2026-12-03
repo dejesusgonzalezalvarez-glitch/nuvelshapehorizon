@@ -1,3 +1,5 @@
+import { purchasePack } from './nuvel-promotional-pack.js';
+import { bundlePrice } from './nuvel-bundle-pricing.js';
 const palette = [
   ['Negro', '#1d1d1f', /\b(black|negro)\b/i],
   ['Beige', '#d9c7b0', /\b(skin(?:tone)?|beige|nude)\b/i],
@@ -185,6 +187,13 @@ class NuvelPackAction extends HTMLElement {
   refresh = () => {
     const choice = this.querySelector('input[type=radio]:checked');
     if (!choice) return;
+    const promo = choice.closest('[data-promo-pack]');
+    if (promo) {
+      const separate = Array.from(promo.querySelectorAll('select')).reduce((sum,select)=>sum+Number(select.selectedOptions[0].dataset.price),0);
+      const quote = bundlePrice(Number(promo.dataset.price),separate);
+      const money = new Intl.NumberFormat('es-ES',{style:'currency',currency:this.querySelector('form').dataset.currency || 'EUR'});
+      promo.querySelector('.nv-save').textContent = 'Ahorras ' + money.format(quote.saving / 100);
+    }
     const group = choice.closest('[data-component-pack]');
     if (group) {
       const cents = Array.from(group.querySelectorAll('select')).reduce((sum,s) => sum + Number(s.selectedOptions[0].dataset.price),0);
@@ -193,12 +202,32 @@ class NuvelPackAction extends HTMLElement {
       group.querySelector('[data-unit]').textContent = choice.dataset.price;
     }
     const needsOptions = choice.hasAttribute('data-options');
-    this.querySelector('label:has([name=quantity])').hidden = needsOptions;
+    this.querySelector('label:has([name=quantity])').hidden = needsOptions || Boolean(promo);
     this.querySelector('button[type=submit]').textContent =
       (needsOptions ? 'Elegir opciones' : 'Añadir al carrito') + ' · ' + choice.dataset.price;
   };
+  buyPromotionalPack = async (checkout = false) => {
+    const choice = this.querySelector('input[type=radio]:checked');
+    const group = choice?.closest('[data-promo-pack]');
+    if (!group || this.buying) return;
+    this.buying = true;
+    const form = this.querySelector('form');
+    const status = form.querySelector('[role=status]');
+    status.textContent = 'Comprobando el precio y añadiendo tu pack…';
+    try {
+      const quantities = new Map();
+      for (const select of group.querySelectorAll('select')) quantities.set(select.value,(quantities.get(select.value)||0)+1);
+      await purchasePack({items:Array.from(quantities,([id,quantity])=>({id:Number(id),quantity})),expected:Number(group.dataset.price),code:group.dataset.code,label:group.dataset.label});
+      location.assign(checkout ? (window.Shopify?.routes?.root || '/') + 'checkout' : form.dataset.cart);
+    } catch (error) {status.textContent=error.message;this.buying=false;}
+  };
   submit = async event => {
     const choice = this.querySelector('input[type=radio]:checked');
+    if (choice?.hasAttribute('data-promotional')) {
+      event.preventDefault();
+      await this.buyPromotionalPack();
+      return;
+    }
     if (choice?.hasAttribute('data-component')) {
       event.preventDefault();
       const form = this.querySelector('form');

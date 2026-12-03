@@ -22,6 +22,7 @@
       <span class="nv-thumbs nbf-offer__thumbs">{% render 'nuvel-pack-foto', product: product %}</span>
       <span class="nbf-offer__name">{{ settings.nuvel_bf_una | escape }}</span>
       <span class="nbf-offer__price">{{ unit | money }}</span>
+      <span class="nbf-offer__save">Ahorro {{ 0 | money }}</span>
     </label>
     <label class="nbf-offer__card nbf-offer__card--best">
       <input type="radio" name="nbf-qty-{{ form_id }}" value="2" checked>

@@ -25,6 +25,9 @@
   ></script>
 {%- endif -%}
 {%- liquid
+  # Shared gallery: carousel and image thumbnails on desktop and mobile.
+  assign media_presentation = 'carousel'
+  assign nuvel_controls_style = 'thumbnails'
   assign selected_product = closest.product
   assign selected_variant_media = selected_product.selected_or_first_available_variant.featured_media
 
@@ -38,39 +41,12 @@
     assign variant_images = selected_product.images | where: 'attached_to_variant?', true | map: 'src'
   endif
 
-  if block_settings.slideshow_controls_style == 'thumbnails'
-    assign controls_on_media = false
-  else
-    assign controls_on_media = true
-  endif
-
-  if block_settings.slideshow_mobile_controls_style == 'thumbnails'
-    assign mobile_controls_on_media = false
-  else
-    assign mobile_controls_on_media = true
-  endif
-
-  assign render_slideshow_controls = false
-
-  if media_presentation == 'carousel' or block_settings.slideshow_controls_style == block_settings.slideshow_mobile_controls_style
-    assign render_slideshow_controls = true
-  endif
-
+  assign controls_on_media = false
+  assign mobile_controls_on_media = false
+  assign slideshow_controls_class = ''
+  assign render_slideshow_controls = true
   assign render_mobile_slideshow_controls = false
-
-  if block_settings.slideshow_controls_style != block_settings.slideshow_mobile_controls_style
-    assign slideshow_controls_class = 'mobile:hidden'
-
-    if block_settings.slideshow_mobile_controls_style != 'hint'
-      assign render_mobile_slideshow_controls = true
-    endif
-  endif
-
-  assign slideshow_controls_style = block_settings.slideshow_controls_style
-  # Use a counter instead of dots when there are many images to avoid cropping/overflow.
-  if slideshow_controls_style == 'dots' and selected_product.media.size > 15
-    assign slideshow_controls_style = 'counter'
-  endif
+  assign slideshow_controls_style = 'thumbnails'
 
   assign render_slideshow_arrows = false
 
@@ -91,7 +67,7 @@
   endif
 
   if slideshow_controls_style == 'thumbnails'
-    assign pagination_position = block_settings.thumbnail_position
+    assign pagination_position = 'center'
   else
     assign pagination_position = 'center'
   endif
@@ -477,7 +453,7 @@
         {% if block_settings.media_columns == "two" and block_settings.large_first_image%}media-gallery--large-first-image{% endif %}
       {% endif %}
       media-gallery--{{ media_presentation }}
-      {% if block_settings.slideshow_mobile_controls_style == 'hint' %}
+      {% if nuvel_controls_style == 'hint' %}
         media-gallery--hint
       {% endif %}
       {% if block_settings.extend_media %}
@@ -554,7 +530,7 @@
         {% if render_mobile_slideshow_controls %}
           {%- render 'slideshow-controls',
             class: 'desktop:hidden media-gallery__mobile-controls',
-            style: block_settings.slideshow_mobile_controls_style,
+            style: nuvel_controls_style,
             item_count: sorted_media.size,
             thumbnails: sorted_media,
             thumbnail_product: selected_product,
@@ -569,7 +545,7 @@
 
     {% if render_slideshow_arrows %}
       {% capture slideshow_arrows %}
-        {% render 'slideshow-arrows', class: 'mobile:hidden', icon_style: icons_style %}
+        {% render 'slideshow-arrows', icon_style: icons_style %}
       {% endcapture %}
     {% endif %}
 
@@ -1052,6 +1028,22 @@
 
   .dialog-zoomed-gallery .product-media-container--zoomable.product-media-container--image {
     cursor: zoom-out;
+  }
+
+  @media screen and (max-width: 749px) {
+    media-gallery[data-presentation='carousel'] slideshow-controls[thumbnails] {
+      --thumbnail-width: 64px;
+      width: 100%;
+    }
+    media-gallery[data-presentation='carousel'] .slideshow-controls__thumbnail {
+      flex: 0 0 58px;
+      width: 58px;
+      min-height: 44px;
+    }
+    media-gallery[data-presentation='carousel'] .slideshow-controls__thumbnail img {
+      object-fit: contain;
+      background: #fff;
+    }
   }
 
   .dialog-zoomed-gallery .product-media-container--video deferred-media,

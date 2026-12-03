@@ -114,31 +114,8 @@
         assign catalog_loading = 'eager'
       endif
     %}
-    <a
-      class="card-gallery__catalog"
-      ref="cardGalleryLink"
-      href="{{ product.url }}"
-      aria-label="{{ product.title | escape }}"
-    >
-      <img
-        class="card-gallery__catalog-front"
-        src="{{ catalog_front | asset_url }}"
-        alt="{{ product.title | escape }} en negro"
-        loading="{{ catalog_loading }}"
-        decoding="async"
-        width="800"
-        height="1000"
-      >
-      <img
-        class="card-gallery__catalog-model"
-        src="{{ catalog_model | asset_url }}"
-        alt=""
-        loading="lazy"
-        decoding="async"
-        width="800"
-        height="1000"
-      >
-    </a>
+    {% assign catalog_files = catalog_front | append: ',' | append: catalog_model | split: ',' %}
+    {% render 'nuvel-image-carousel', files: catalog_files, title: product.title, destination: product.url, loading: catalog_loading %}
   {%- elsif product.media.size > 0 -%}
     <a
       class="contents"

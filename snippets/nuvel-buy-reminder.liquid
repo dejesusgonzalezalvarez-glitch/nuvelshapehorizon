@@ -1,0 +1,19 @@
+{% if request.page_type == 'product' or request.page_type == 'index' %}
+  <script type="application/json" data-nuvel-buy-reminder>
+    {"enabled":{{ settings.nuvel_return_enabled | default: true, allow_false: true | json }},"mode":{{ settings.nuvel_return_mode | default: 'auto' | json }},"delaySeconds":{{ settings.nuvel_return_delay | default: 5 | json }},"targetSelector":{{ settings.nuvel_return_selector | default: '.product-information' | json }}}
+  </script>
+  {% assign reminder_product = product | default: all_products['faja-moldeadora-invisible-nuvel'] %}
+  <aside class="nuvel-buy-return-bar" data-nuvel-buy-return-bar hidden aria-label="Volver al producto">
+    <span><strong>{{ reminder_product.title | escape }}</strong><small>Desde {{ reminder_product.price | money }}</small></span>
+    <button type="button" class="button">Elegir mi pack</button>
+  </aside>
+  <script type="module" src="{{ 'nuvel-buy-reminder.js' | asset_url }}"></script>
+{% endif %}
+{% stylesheet %}
+  .nuvel-buy-return-bar { position:fixed; bottom:0; inset-inline:0; z-index:30; display:flex; justify-content:center; align-items:center; gap:16px; background:#fff; color:#111; padding:12px max(12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)); box-shadow:0 -2px 12px #0002; }
+  .nuvel-buy-return-bar[hidden] { display:none; }
+  .nuvel-buy-return-bar small { display:block; }
+  .nuvel-buy-return-bar strong { font-size:13px; }
+  .nuvel-buy-return-bar .button { min-height:44px; white-space:nowrap; }
+  @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+{% endstylesheet %}

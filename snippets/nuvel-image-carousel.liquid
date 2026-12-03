@@ -1,0 +1,22 @@
+{% comment %}Own catalogue imagery only. Reuses the theme's accessible slideshow and arrows.{% endcomment %}
+{% capture slides %}
+  {% for file in files %}
+    {% capture picture %}
+      <a href="{% if destination %}{{ destination }}{% else %}{{ file | asset_url }}{% endif %}"{% if destination %} data-product-link{% if forloop.first %} ref="cardGalleryLink"{% endif %}{% endif %}>
+        <img src="{{ file | asset_url }}" alt="{{ title | escape }} · imagen {{ forloop.index }}" width="800" height="1000" loading="{{ loading | default: 'lazy' }}">
+      </a>
+    {% endcapture %}
+    {% render 'slideshow-slide', index: forloop.index0, children: picture %}
+  {% endfor %}
+{% endcapture %}
+{% capture arrows %}{% render 'slideshow-arrows', icon_style: 'chevron' %}{% endcapture %}
+{% capture controls %}{% render 'slideshow-controls', style: 'counter', item_count: files.size %}{% endcapture %}
+<div class="nuvel-image-carousel" aria-label="{{ title | escape }}">
+  {% render 'slideshow', slides: slides, slide_count: files.size, slideshow_arrows: arrows, arrows_position: 'center', animate_arrows: false, controls: controls %}
+</div>
+{% stylesheet %}
+  .nuvel-image-carousel { min-width:0; width:100%; }
+  .nuvel-image-carousel slideshow-slide a { display:block; width:100%; }
+  .nuvel-image-carousel img { display:block; width:100%; height:auto; object-fit:contain; }
+  .nuvel-image-carousel slideshow-arrows { display:flex; }
+{% endstylesheet %}

@@ -37,8 +37,21 @@
 {% capture cards %}
   {% assign rendered = 0 %}
   {% for kind in (1..3) %}
-    {% comment %}Keep only the one- and two-faja offers until companion availability is confirmed.{% endcomment %}
-    {% if product.handle == 'faja-moldeadora-invisible-nuvel' %}{% break %}{% endif %}
+    {% comment %}Promotional packs add real component variants, without native bundle option limits.{% endcomment %}
+    {% if product.handle == 'faja-moldeadora-invisible-nuvel' %}
+      {% if settings.nuvel_new_packs_enabled %}
+        {% assign unit = product.selected_or_first_available_variant.price %}
+        {% assign separate = unit | times: 3 %}
+        {% render 'nuvel-promotional-pack-card', product: product, title: '3 fajas', kind: 1, pieces: 3, offer: 7980, separate: separate, code: 'NUVEL3FAJAS' %}
+        {% assign separate = unit | plus: companion.price | plus: extra.price %}
+        {% render 'nuvel-promotional-pack-card', product: product, second: companion, third: extra, title: 'Faja + braga + top', kind: 2, pieces: 3, offer: 8490, separate: separate, code: 'NUVELLOOK3' %}
+        {% assign dress = all_products['womens-shapewear-dress-jumpsuit'] %}
+        {% assign separate = separate | plus: dress.price %}
+        {% render 'nuvel-promotional-pack-card', product: product, second: companion, third: extra, fourth: dress, title: 'Pack completo: faja, braga, top y body con falda', kind: 3, pieces: 4, offer: 11990, separate: separate, code: 'NUVELCOMPLETO4' %}
+        <p class="nv-promo-terms">Un pack promocional por pedido. No acumulable con otros descuentos.</p>
+      {% endif %}
+      {% break %}
+    {% endif %}
     {% liquid
       assign qty = 2
       assign pack = duo

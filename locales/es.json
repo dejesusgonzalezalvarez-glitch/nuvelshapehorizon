@@ -554,7 +554,7 @@
       "contact_text_end": " indicando tu número de pedido. Respondemos en menos de 24 horas en días hábiles.",
       "shipping": {
         "deadlines_title": "Plazos de entrega",
-        "deadlines_1": "España peninsular: entre 7 y 15 días laborables desde que confirmamos el pedido.",
+        "deadlines_1": "España: entrega estimada entre 7 y 12 días desde la compra.",
         "deadlines_2": "Baleares: entre 10 y 18 días laborables.",
         "deadlines_3": "Canarias, Ceuta y Melilla: entre 12 y 25 días laborables, con posible trámite aduanero.",
         "deadlines_4": "Resto de la Unión Europea: entre 10 y 20 días laborables.",
@@ -688,7 +688,7 @@
         "p3": "De ahí salen las decisiones de producto: bordes láser-cut para que no se marquen bajo la ropa, compresión progresiva en lugar de apretar todo por igual, banda interior para que no suba, y una tabla de tallas por centímetros para saber exactamente cuál pedir.",
         "p4": "Hoy vendemos directamente, sin tienda de por medio, y respondemos cada WhatsApp nosotras mismas. Sin promesas mágicas: si una prenda no nos hubiera convencido a nosotras en persona, no la lanzamos.",
         "closing_line": "La silueta que quieres. Sin que nadie lo sepa.",
-        "closing_sub": "Devoluciones hasta 30 días · Entrega en 7-15 días laborables",
+        "closing_sub": "Devoluciones hasta 30 días · Entrega en 7–12 días desde la compra",
         "closing_cta": "Descubrir la faja"
       }
     },
@@ -728,7 +728,7 @@
       "eyebrow": "LA COMODIDAD QUE NO SE VE",
       "shipping_row_title": "ENVÍO GRATIS INCLUIDO",
       "shipping_row_text": "Envío gratis en tu pedido, sin costes de envío adicionales.",
-      "shipping_timeline_text": "Entrega en 7-15 días laborables",
+      "shipping_timeline_text": "Entrega en 7–12 días desde la compra",
       "size_selector_label": "ELIGE TU TALLA",
       "packs_title": "PACKS Y OFERTAS",
       "pack_solo_title": "Solo una faja",

@@ -165,6 +165,10 @@
     shield.addEventListener('click', async () => {
       const choice = packChoice(stack);
       if (!choice || shield.disabled) return;
+      if (choice.hasAttribute('data-promotional')) {
+        await choice.closest('nuvel-pack-action')?.buyPromotionalPack(true);
+        return;
+      }
       if (choice.hasAttribute('data-options') && choice.dataset.url) return location.assign(choice.dataset.url);
       shield.disabled = true;
       try {

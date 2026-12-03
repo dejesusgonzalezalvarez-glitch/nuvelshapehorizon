@@ -1,0 +1,28 @@
+{% comment %}Only configured payment methods; PayPal decides which funding cards each buyer can use.{% endcomment %}
+{% if shop.enabled_payment_types.size > 0 %}
+  <div class="nuvel-payment-methods">
+    <p>Pago seguro</p>
+    <ul role="list" aria-label="Métodos de pago disponibles">
+      {% for payment in shop.enabled_payment_types %}
+        <li>{{ payment | payment_type_svg_tag: class: 'nuvel-payment-icon' }}</li>
+      {% endfor %}
+    </ul>
+    {% if shop.enabled_payment_types contains 'paypal' %}
+      <small>Tarjetas a través de PayPal</small>
+      <ul role="list" aria-label="Ejemplos de tarjetas compatibles con PayPal, según disponibilidad">
+        {% assign paypal_cards = 'visa,master,american_express,discover' | split: ',' %}
+        {% for payment in paypal_cards %}
+          <li>{{ payment | payment_type_svg_tag: class: 'nuvel-payment-icon' }}</li>
+        {% endfor %}
+      </ul>
+      <small>La disponibilidad de cada tarjeta depende de PayPal y se confirma al pagar.</small>
+    {% endif %}
+  </div>
+{% endif %}
+{% stylesheet %}
+  .nuvel-payment-methods { width:100%; text-align:center; margin-block:12px; order:30; }
+  .nuvel-payment-methods p { margin:0 0 6px; font-size:13px; }
+  .nuvel-payment-methods ul { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; list-style:none; padding:0; margin:0; }
+  .nuvel-payment-icon { display:block; width:42px; height:28px; }
+  .nuvel-payment-methods small { display:block; margin-top:6px; font-size:11px; line-height:1.4; color:inherit; }
+{% endstylesheet %}

@@ -2289,5 +2289,55 @@
         "default": "#B3261E"
       }
     ]
-  }
+  },
+{
+  "name": "Recordatorio de compra",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "nuvel_return_enabled",
+      "label": "Activar recordatorio",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "nuvel_return_mode",
+      "label": "Tipo de recordatorio",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Volver automáticamente una vez"
+        },
+        {
+          "value": "sticky",
+          "label": "Barra fija sin mover la página"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "nuvel_return_delay",
+      "min": 3,
+      "max": 30,
+      "step": 1,
+      "unit": "s",
+      "label": "Espera sin interacción",
+      "default": 5
+    },
+    {
+      "type": "text",
+      "id": "nuvel_return_selector",
+      "label": "Selector del área de compra",
+      "default": ".product-information"
+    },
+    {
+      "type": "checkbox",
+      "id": "nuvel_new_packs_enabled",
+      "label": "Activar nuevos packs promocionales",
+      "info": "Activar después de configurar y comprobar los tres descuentos de Shopify.",
+      "default": false
+    }
+  ]
+}
 ]
