@@ -1,28 +1,22 @@
-{% comment %}Only configured payment methods; PayPal decides which funding cards each buyer can use.{% endcomment %}
+{% comment %}Direct methods come from Shopify; card examples are explicitly offered through PayPal.{% endcomment %}
 {% if shop.enabled_payment_types.size > 0 %}
   <div class="nuvel-payment-methods">
-    <p>Pago seguro</p>
-    <ul role="list" aria-label="Métodos de pago disponibles">
-      {% for payment in shop.enabled_payment_types %}
-        <li>{{ payment | payment_type_svg_tag: class: 'nuvel-payment-icon' }}</li>
-      {% endfor %}
-    </ul>
-    {% if shop.enabled_payment_types contains 'paypal' %}
-      <small>Tarjetas a través de PayPal</small>
-      <ul role="list" aria-label="Ejemplos de tarjetas compatibles con PayPal, según disponibilidad">
+    <p class="nuvel-payment-methods__title">Pago seguro{% if shop.enabled_payment_types contains 'paypal' %} con PayPal{% endif %}</p>
+    <ul role="list" aria-label="Métodos de pago y tarjetas a través de PayPal, según disponibilidad">
+      {% for payment in shop.enabled_payment_types %}<li>{{ payment | payment_type_svg_tag: class: 'nuvel-payment-icon' }}</li>{% endfor %}
+      {% if shop.enabled_payment_types contains 'paypal' %}
         {% assign paypal_cards = 'visa,master,american_express,discover' | split: ',' %}
-        {% for payment in paypal_cards %}
-          <li>{{ payment | payment_type_svg_tag: class: 'nuvel-payment-icon' }}</li>
-        {% endfor %}
-      </ul>
-      <small>La disponibilidad de cada tarjeta depende de PayPal y se confirma al pagar.</small>
-    {% endif %}
+        {% for payment in paypal_cards %}{% unless shop.enabled_payment_types contains payment %}<li>{{ payment | payment_type_svg_tag: class: 'nuvel-payment-icon' }}</li>{% endunless %}{% endfor %}
+      {% endif %}
+    </ul>
+    {% if shop.enabled_payment_types contains 'paypal' %}<small>Tarjetas a través de PayPal, según disponibilidad al pagar.</small>{% endif %}
   </div>
 {% endif %}
 {% stylesheet %}
-  .nuvel-payment-methods { width:100%; text-align:center; margin-block:12px; order:30; }
-  .nuvel-payment-methods p { margin:0 0 6px; font-size:13px; }
-  .nuvel-payment-methods ul { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; list-style:none; padding:0; margin:0; }
+  .nuvel-payment-methods { box-sizing:border-box; width:100%; max-width:380px; margin:16px auto; padding:14px 12px; border:1px solid color-mix(in srgb,currentColor 14%,transparent); border-radius:12px; text-align:center; order:30; }
+  .nuvel-payment-methods .nuvel-payment-methods__title { margin:0 0 10px; font-size:14px; font-weight:600; line-height:1.3; letter-spacing:.01em; }
+  .nuvel-payment-methods ul { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; list-style:none; padding:0; margin:0; }
+  .nuvel-payment-methods li { display:flex; align-items:center; margin:0; }
   .nuvel-payment-icon { display:block; width:42px; height:28px; }
-  .nuvel-payment-methods small { display:block; margin-top:6px; font-size:11px; line-height:1.4; color:inherit; }
+  .nuvel-payment-methods small { display:block; max-width:300px; margin:10px auto 0; font-size:11px; line-height:1.45; color:inherit; opacity:.72; }
 {% endstylesheet %}

@@ -1,3 +1,4 @@
+{% unless product.handle == 'sujetador-corrector-postura' or second.handle == 'sujetador-corrector-postura' or third.handle == 'sujetador-corrector-postura' %}
 {% liquid
   assign pieces = 2
   assign title = 'Pack de 2 unidades'
@@ -83,3 +84,5 @@
   nuvel-pack-compra select { width: 100%; min-height: 44px; font: inherit; color: #000; background: #fff; }
   nuvel-pack-compra [role="status"]:not(:empty) { display: block; margin-top: .75rem; }
 {% endstylesheet %}
+
+{% endunless %}

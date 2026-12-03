@@ -1,3 +1,4 @@
+{% unless product.handle == 'sujetador-corrector-postura' or second.handle == 'sujetador-corrector-postura' or third.handle == 'sujetador-corrector-postura' %}
 {% assign total = 0 %}
 {% capture choices %}
   {% for pos in (1..qty) %}
@@ -35,4 +36,6 @@
 </label>
 <details class="nv-pack-sizes"><summary>Elegir tallas del pack</summary>{{ choices }}</details>
 </div>
+{% endunless %}
+
 {% endunless %}

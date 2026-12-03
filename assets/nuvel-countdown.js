@@ -108,7 +108,8 @@
   };
 
   // Lista única de la faja: la oferta (1 o 2 fajas) y los packs comparten un solo botón de compra.
-  const packChoice = (stack) => stack && stack.querySelector('nuvel-pack-action input[type="radio"]:checked');
+  const packChoice = (stack) => stack && (stack.querySelector('nuvel-pack-action input[type="radio"]:checked')
+    || stack.querySelector('nuvel-inline-offer[data-ready] [data-inline-offer-choice]:checked'));
 
   // Con un pack marcado, el botón principal compra el pack (cada prenda con su talla) y no la faja suelta.
   // Se intercepta en window y en fase de captura para adelantarse a los manejadores de Horizon.
@@ -118,13 +119,19 @@
     if (!pack) return false;
     event.preventDefault();
     event.stopImmediatePropagation();
-    pack.form?.requestSubmit();
+    if (pack.hasAttribute('data-inline-offer-choice')) pack.closest('nuvel-inline-offer').buy();
+    else pack.form?.requestSubmit();
     return true;
   };
 
   window.addEventListener(
     'click',
     (event) => {
+      const more = event.target instanceof Element && event.target.closest('#more-payment-options-link, .shopify-payment-button__more-options');
+      const inlineChoice = more && packChoice(more.closest('[data-nbf-stack]'));
+      if (inlineChoice?.hasAttribute('data-inline-offer-choice')) {
+        event.preventDefault();event.stopImmediatePropagation();inlineChoice.closest('nuvel-inline-offer').buy(true);return;
+      }
       const button = event.target instanceof Element && event.target.closest('button[type="submit"], button:not([type])');
       if (button && button.form) buyPack(event, button.form);
     },
@@ -165,6 +172,10 @@
     shield.addEventListener('click', async () => {
       const choice = packChoice(stack);
       if (!choice || shield.disabled) return;
+      if (choice.hasAttribute('data-inline-offer-choice')) {
+        await choice.closest('nuvel-inline-offer').buy(true);
+        return;
+      }
       if (choice.hasAttribute('data-promotional')) {
         await choice.closest('nuvel-pack-action')?.buyPromotionalPack(true);
         return;
@@ -239,7 +250,7 @@
     bar.querySelector('[data-nbf-buy]')?.addEventListener('click', () => {
       const offer = document.querySelector(`[data-nbf-offer][data-form="${form.id}"]`);
       const two = offer && offer.querySelector('input[value="2"]');
-      if (two) {
+      if (two && !offer.hasAttribute('data-inline-options')) {
         two.checked = true;
         two.dispatchEvent(new Event('change', { bubbles: true }));
       }

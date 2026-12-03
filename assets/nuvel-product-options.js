@@ -19,6 +19,7 @@ class NuvelProductOptions extends HTMLElement {
       if (records.some(r => !this.querySelector('[data-options-ui]')?.contains(r.target))) this.draw();
     });
     this.observer.observe(this, {subtree:true, childList:true, attributes:true, attributeFilter:['selected','disabled']});
+    if (this.hasAttribute('data-bundle-unit')) {this.draw();return;}
     this.mediaObserver = new MutationObserver(() => {
       cancelAnimationFrame(this.mediaFrame);
       this.mediaFrame = requestAnimationFrame(() => this.syncCutMedia());
@@ -30,7 +31,7 @@ class NuvelProductOptions extends HTMLElement {
   }
   disconnectedCallback() {
     this.observer.disconnect();
-    this.mediaObserver.disconnect();
+    this.mediaObserver?.disconnect();
     this.cancelMediaReveal?.();
     cancelAnimationFrame(this.mediaFrame);
     window.removeEventListener('resize', this.syncCutMediaOnResize);
@@ -112,6 +113,26 @@ class NuvelProductOptions extends HTMLElement {
     ui.replaceChildren();
     this.querySelector('[data-fallback]').hidden = true;
     const group = (label, values, selected, match, colorGroup=false) => {
+      if (this.hasAttribute('data-bundle-unit')) {
+        const wrap = document.createElement('label');
+        wrap.className = 'nv-bundle-axis';
+        const name = document.createElement('span'); name.textContent = label;
+        const field = document.createElement('select'); field.setAttribute('aria-label',label);
+        for (const value of values) {
+          const option = document.createElement('option'); option.value=value;option.textContent=value;option.selected=value===selected;
+          option.disabled=!items.some(item=>match(item,value)&&!item.option.disabled);field.append(option);
+        }
+        field.addEventListener('change',event=>{
+          event.stopPropagation();
+          const candidates=items.filter(item=>match(item,field.value)&&!item.option.disabled);
+          const next=candidates.find(item=>item.size===current.size&&item.style===current.style)
+            || candidates.find(item=>item.size===current.size)||candidates[0];
+          if(!next)return;
+          select.value=next.option.value;select.dispatchEvent(new Event('change',{bubbles:true}));this.draw();
+          if(next.style!==current.style)this.syncCutMedia(next.style);
+        });
+        wrap.append(name,field);ui.append(wrap);return;
+      }
       const box = document.createElement('div');
       box.className = 'nv-group';
       box.setAttribute('role','radiogroup');
@@ -169,7 +190,7 @@ class NuvelProductOptions extends HTMLElement {
     const sizes = [...new Set(colorItems.filter(item => item.style === current.style).map(item => item.size))].sort((a,b) => (sizeOrder.includes(a)?sizeOrder.indexOf(a):99)-(sizeOrder.includes(b)?sizeOrder.indexOf(b):99));
     group('Talla',sizes,current.size,(item,v) => item.lot === current.lot && item.color === current.color && item.style === current.style && item.size === v);
     if (focusKey) Array.from(ui.querySelectorAll('input')).find(el => el.dataset.key === focusKey)?.focus({preventScroll:true});
-    this.syncCutMedia(current.style);
+    if (!this.hasAttribute('data-bundle-unit')) this.syncCutMedia(current.style);
   }
 }
 if (!customElements.get('nuvel-product-options')) customElements.define('nuvel-product-options', NuvelProductOptions);
@@ -189,7 +210,7 @@ class NuvelPackAction extends HTMLElement {
     if (!choice) return;
     const promo = choice.closest('[data-promo-pack]');
     if (promo) {
-      const separate = Array.from(promo.querySelectorAll('select')).reduce((sum,select)=>sum+Number(select.selectedOptions[0].dataset.price),0);
+      const separate = Array.from(promo.querySelectorAll('select[data-bundle-variant]')).reduce((sum,select)=>sum+Number(select.selectedOptions[0].dataset.price),0);
       const quote = bundlePrice(Number(promo.dataset.price),separate);
       const money = new Intl.NumberFormat('es-ES',{style:'currency',currency:this.querySelector('form').dataset.currency || 'EUR'});
       promo.querySelector('.nv-save').textContent = 'Ahorras ' + money.format(quote.saving / 100);
@@ -216,7 +237,7 @@ class NuvelPackAction extends HTMLElement {
     status.textContent = 'Comprobando el precio y añadiendo tu pack…';
     try {
       const quantities = new Map();
-      for (const select of group.querySelectorAll('select')) quantities.set(select.value,(quantities.get(select.value)||0)+1);
+      for (const select of group.querySelectorAll('select[data-bundle-variant]')) quantities.set(select.value,(quantities.get(select.value)||0)+1);
       await purchasePack({items:Array.from(quantities,([id,quantity])=>({id:Number(id),quantity})),expected:Number(group.dataset.price),code:group.dataset.code,label:group.dataset.label});
       location.assign(checkout ? (window.Shopify?.routes?.root || '/') + 'checkout' : form.dataset.cart);
     } catch (error) {status.textContent=error.message;this.buying=false;}

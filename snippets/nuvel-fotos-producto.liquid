@@ -15,17 +15,18 @@
 {% if garment != blank %}
   <section class="nuvel-fotos-producto" aria-label="La prenda en uso">
     <h2>La prenda en uso</h2>
-    {% capture model_files %}{% assign views = 'ugc-1,ugc-2,estudio-1,estudio-2' | split: ',' %}{% for view in views %}nuvel-catalogo-{{ garment }}-{{ view }}.webp{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
-    {% assign model_files = model_files | strip | split: ',' %}
-    {% render 'nuvel-image-carousel', files: model_files, title: 'La prenda en uso' %}
-
-
+    <div class="nuvel-modelos">
+      {% assign views = 'ugc-1,ugc-2,estudio-1,estudio-2' | split: ',' %}
+      {% for view in views %}
+        {% assign file = 'nuvel-catalogo-' | append: garment | append: '-' | append: view | append: '.webp' %}
+        <a href="{{ file | asset_url }}" aria-label="Ver {{ product.title | escape }} · imagen {{ forloop.index }}"><img src="{{ file | asset_url }}" alt="{{ product.title | escape }} · imagen {{ forloop.index }}" width="1080" height="1920" loading="lazy"></a>
+      {% endfor %}
+    </div>
   </section>
 {% endif %}
-
 {% stylesheet %}
-  .nuvel-fotos-producto { min-width: 0; margin-block: 1.5rem; }
-  .nuvel-fotos-producto h2 { font-size: 1.3rem; margin: 0 0 .75rem; }
+  .nuvel-fotos-producto { min-width:0; margin-block:1.5rem; }
+  .nuvel-fotos-producto h2 { font-size:1.3rem; margin:0 0 .75rem; }
   .nuvel-modelos { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; }
   .nuvel-modelos img { display:block; width:100%; height:auto; }
   .nuvel-original-gallery { position:relative; isolation:isolate; overflow:clip; }

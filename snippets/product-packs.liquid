@@ -1,3 +1,4 @@
+{% unless product.handle == 'sujetador-corrector-postura' %}
 {% liquid
   case product.handle
     when 'faja-moldeadora-invisible-nuvel'
@@ -6,10 +7,10 @@
       assign pair_title = 'Faja y short'
       assign set_title = 'Faja, short y top'
     when 'seamless-shapewear-panties'
-      assign companion = all_products['sujetador-corrector-postura']
+      assign companion = all_products['faja-moldeadora-invisible-nuvel']
       assign extra = all_products['retro-shapewear-top-with-zipper']
-      assign pair_title = 'Short y sujetador'
-      assign set_title = 'Short, sujetador y top'
+      assign pair_title = 'Braga y faja'
+      assign set_title = 'Braga, faja y top'
     when 'retro-shapewear-top-with-zipper'
       assign companion = all_products['seamless-shapewear-panties']
       assign extra = all_products['faja-moldeadora-invisible-nuvel']
@@ -17,9 +18,9 @@
       assign set_title = 'Top, short y faja'
     when 'womens-shapewear-dress-jumpsuit'
       assign companion = all_products['seamless-shapewear-panties']
-      assign extra = all_products['sujetador-corrector-postura']
+      assign extra = all_products['faja-moldeadora-invisible-nuvel']
       assign pair_title = 'Vestido y short'
-      assign set_title = 'Vestido, short y sujetador'
+      assign set_title = 'Vestido, braga y faja'
     when 'sujetador-corrector-postura'
       assign companion = all_products['seamless-shapewear-panties']
       assign extra = all_products['womens-shapewear-dress-jumpsuit']
@@ -131,3 +132,5 @@
   </form></nuvel-pack-action>
   <script type="module" src="{{ 'nuvel-product-options.js' | asset_url }}"></script>
 {% endif %}
+
+{% endunless %}

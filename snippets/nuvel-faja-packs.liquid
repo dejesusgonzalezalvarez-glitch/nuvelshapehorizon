@@ -1,3 +1,4 @@
+{% unless product.handle == 'sujetador-corrector-postura' %}
 {% liquid
   assign same_product_duo = product.metafields.custom.pack_duo.value
   if product.handle == 'faja-moldeadora-invisible-nuvel'
@@ -11,10 +12,10 @@
       assign pair_title = 'Faja y short'
       assign set_title = 'Faja, short y top'
     when 'seamless-shapewear-panties'
-      assign second = all_products['sujetador-corrector-postura']
+      assign second = all_products['faja-moldeadora-invisible-nuvel']
       assign third = all_products['retro-shapewear-top-with-zipper']
-      assign pair_title = 'Short y sujetador'
-      assign set_title = 'Short, sujetador y top'
+      assign pair_title = 'Braga y faja'
+      assign set_title = 'Braga, faja y top'
     when 'retro-shapewear-top-with-zipper'
       assign second = all_products['seamless-shapewear-panties']
       assign third = all_products['faja-moldeadora-invisible-nuvel']
@@ -22,9 +23,9 @@
       assign set_title = 'Top, short y faja'
     when 'womens-shapewear-dress-jumpsuit'
       assign second = all_products['seamless-shapewear-panties']
-      assign third = all_products['sujetador-corrector-postura']
+      assign third = all_products['faja-moldeadora-invisible-nuvel']
       assign pair_title = 'Vestido y short'
-      assign set_title = 'Vestido, short y sujetador'
+      assign set_title = 'Vestido, braga y faja'
     when 'sujetador-corrector-postura'
       assign second = all_products['seamless-shapewear-panties']
       assign third = all_products['womens-shapewear-dress-jumpsuit']
@@ -80,3 +81,5 @@
   .nuvel-product-packs :is(nuvel-pack-compra, .nuvel-linked-pack) { border: 1px solid #dedbd6; border-radius: 16px; padding: 1rem; }
   .nuvel-product-packs .nuvel-pack-importes small { display: inline-block; background: #f4f2ee; color: #37332d; border-radius: 12px; padding: .35rem .65rem; font-size: .875rem; }
 {% endstylesheet %}
+
+{% endunless %}

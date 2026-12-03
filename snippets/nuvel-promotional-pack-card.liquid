@@ -6,16 +6,10 @@
     {% if position == 3 and third != blank %}{% assign item = third %}{% endif %}
     {% if position == 4 %}{% assign item = fourth %}{% endif %}
     {% assign has_variant = false %}
-    <label>{{ item.title | escape }}{% if second == blank %} · Unidad {{ position }}{% endif %}
-      <select aria-label="{{ item.title | escape }} · unidad {{ position }}">
-        {% for variant in item.variants %}
-          {% unless variant.available %}{% continue %}{% endunless %}
-          {% if variant.title contains '3XL' or variant.title contains 'XXXL' %}{% continue %}{% endif %}
-          {% assign has_variant = true %}
-          <option value="{{ variant.id }}" data-price="{{ variant.price }}">{% render 'nuvel-opcion', value: variant.title %}</option>
-        {% endfor %}
-      </select>
-    </label>
+    <div class="nv-bundle-unit"><strong>{{ item.title | escape }}{% if second == blank %} · Unidad {{ position }}{% endif %}</strong>
+      {% render 'product-options', product: item, bundle_unit: true %}
+    </div>
+    {% for variant in item.variants %}{% if variant.available %}{% assign has_variant = true %}{% break %}{% endif %}{% endfor %}
     {% unless has_variant %}{% assign unavailable = true %}{% endunless %}
   {% endfor %}
 {% endcapture %}
@@ -27,7 +21,7 @@
       <span><strong>{{ title | escape }}</strong><span class="nv-meta">{{ pieces }} prendas</span><span class="nv-save">Ahorras {{ separate | minus: offer | money }}</span></span>
       <span class="nv-price">{{ offer | money }}<s>{{ separate | money }}</s></span>
     </label>
-    <details class="nv-pack-sizes"><summary>Elegir opciones de cada prenda</summary>{{ choices }}</details>
+    <div class="nv-bundle-choices">{{ choices }}</div>
   </div>
 {% endunless %}
 {% stylesheet %}
