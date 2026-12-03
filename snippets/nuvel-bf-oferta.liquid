@@ -35,7 +35,7 @@
         </div>
       </div>
     {% endfor %}
-    <small class="nbf-offer__terms">Elige color, corte y talla para cada faja. La segunda tiene un 50 % de descuento por pedido.</small>
+    <small class="nbf-offer__terms">Elige una talla para todas las fajas y el color y corte de cada una. La segunda tiene un 50 % de descuento por pedido.</small>
     <small class="nbf-offer__terms">Braguita: cubre los glúteos. Tanga: deja los glúteos más descubiertos.</small>
     <span role="status" aria-live="polite"></span>
   </fieldset>
@@ -198,7 +198,9 @@
     display: flex;
     gap: 4px;
     width: 110px;
-    min-width: 110px;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
   }
   .nbf-stack .nv-thumbs img,
   .nbf-stack .nbf-offer .nbf-offer__thumbs img {
@@ -213,6 +215,16 @@
   .nbf-stack .nv-thumbs img + img,
   .nbf-stack .nbf-offer .nbf-offer__thumbs img + img {
     margin-left: 0;
+  }
+  .nbf-stack .nv-pack > span:not(.nv-thumbs) { min-width:0; overflow-wrap:anywhere; }
+  .nbf-stack .nv-pack .nv-price { overflow-wrap:normal; white-space:nowrap; }
+  .nbf-stack .nv-thumbs img { flex:0 0 auto; }
+  @media (max-width: 749px) {
+    .nbf-stack .nv-pack, .nbf-stack .nbf-offer__card { grid-template-columns:16px 76px minmax(0,1fr) auto; gap:6px; padding:12px 8px; }
+    .nbf-stack .nv-thumbs, .nbf-stack .nbf-offer__thumbs { width:76px; gap:2px; }
+    .nbf-stack .nv-thumbs img, .nbf-stack .nbf-offer .nbf-offer__thumbs img { width:24px; height:36px; }
+    .nv-bundle-unit [data-options-ui] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .nv-bundle-axis:has(select[aria-label='Talla']) { grid-column:1 / -1; }
   }
   .nbf-stack [data-component-pack] {
     display: grid;

@@ -1,5 +1,6 @@
 import { purchasePack } from './nuvel-promotional-pack.js';
 import { bundlePrice } from './nuvel-bundle-pricing.js';
+import { sharedSizes, variantsAtSize } from './nuvel-bundle-sizes.js';
 const palette = [
   ['Negro', '#1d1d1f', /\b(black|negro)\b/i],
   ['Beige', '#d9c7b0', /\b(skin(?:tone)?|beige|nude)\b/i],
@@ -38,6 +39,20 @@ class NuvelProductOptions extends HTMLElement {
   }
 
   syncCutMediaOnResize = () => this.syncCutMedia();
+
+  bundlePeers() {
+    const scope=this.closest('.nv-bundle-choices');
+    return scope ? Array.from(scope.querySelectorAll('nuvel-product-options')).filter(peer=>peer.dataset.productHandle===this.dataset.productHandle) : [this];
+  }
+
+  sizeGroups(peers) {
+    return peers.map(peer=>{
+      const source=peer.querySelector('select[data-bundle-variant]');
+      const selected=source.selectedOptions[0];
+      return Array.from(source.options).filter(option=>option.dataset.raw===selected.dataset.raw&&option.dataset.lot===selected.dataset.lot)
+        .map(option=>({id:option.value,size:option.dataset.size,available:!option.disabled}));
+    });
+  }
 
   syncCutMedia(style, {scroll = false} = {}) {
     if (this.dataset.productHandle !== 'faja-moldeadora-invisible-nuvel') return;
@@ -109,26 +124,35 @@ class NuvelProductOptions extends HTMLElement {
     });
     const current = items.find(item => item.option.selected) || items[0];
     if (!current) return;
+    const peers=this.hasAttribute('data-bundle-unit') ? this.bundlePeers() : [this];
+    const shared=peers.length>1;
     const focusKey = ui.contains(document.activeElement) ? document.activeElement.dataset.key : null;
     ui.replaceChildren();
     this.querySelector('[data-fallback]').hidden = true;
     const group = (label, values, selected, match, colorGroup=false) => {
       if (this.hasAttribute('data-bundle-unit')) {
+        if (label==='Talla' && peers[0]!==this) return;
+        if (label==='Talla' && shared) values=sharedSizes(this.sizeGroups(peers));
         const wrap = document.createElement('label');
         wrap.className = 'nv-bundle-axis';
-        const name = document.createElement('span'); name.textContent = label;
+        const name = document.createElement('span'); name.textContent = label==='Talla'&&shared ? 'Talla de todas las fajas' : label;
         const field = document.createElement('select'); field.setAttribute('aria-label',label);
         for (const value of values) {
           const option = document.createElement('option'); option.value=value;option.textContent=value;option.selected=value===selected;
-          option.disabled=!items.some(item=>match(item,value)&&!item.option.disabled);field.append(option);
+          option.disabled=!items.some(item=>match(item,value)&&!item.option.disabled&&(!shared||label==='Talla'||item.size===current.size));field.append(option);
         }
         field.addEventListener('change',event=>{
           event.stopPropagation();
-          const candidates=items.filter(item=>match(item,field.value)&&!item.option.disabled);
+          if (label==='Talla'&&shared) {
+            const ids=variantsAtSize(this.sizeGroups(peers),field.value);
+            peers.forEach((peer,index)=>{peer.querySelector('select[data-bundle-variant]').value=ids[index];peer.draw();});
+            select.dispatchEvent(new Event('change',{bubbles:true}));return;
+          }
+          const candidates=items.filter(item=>match(item,field.value)&&!item.option.disabled&&(!shared||item.size===current.size));
           const next=candidates.find(item=>item.size===current.size&&item.style===current.style)
             || candidates.find(item=>item.size===current.size)||candidates[0];
           if(!next)return;
-          select.value=next.option.value;select.dispatchEvent(new Event('change',{bubbles:true}));this.draw();
+          select.value=next.option.value;select.dispatchEvent(new Event('change',{bubbles:true}));peers.forEach(peer=>peer.draw());
           if(next.style!==current.style)this.syncCutMedia(next.style);
         });
         wrap.append(name,field);ui.append(wrap);return;

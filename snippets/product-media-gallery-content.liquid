@@ -25,8 +25,8 @@
   ></script>
 {%- endif -%}
 {%- liquid
-  # Shared gallery: carousel and image thumbnails on desktop and mobile.
-  assign media_presentation = 'carousel'
+  # Full image grid on desktop; swipeable gallery with thumbnails on mobile.
+  assign media_presentation = 'grid'
   assign nuvel_controls_style = 'thumbnails'
   assign selected_product = closest.product
   assign selected_variant_media = selected_product.selected_or_first_available_variant.featured_media
@@ -1031,16 +1031,16 @@
   }
 
   @media screen and (max-width: 749px) {
-    media-gallery[data-presentation='carousel'] slideshow-controls[thumbnails] {
+    media-gallery slideshow-controls[thumbnails] {
       --thumbnail-width: 64px;
       width: 100%;
     }
-    media-gallery[data-presentation='carousel'] .slideshow-controls__thumbnail {
+    media-gallery .slideshow-controls__thumbnail {
       flex: 0 0 58px;
       width: 58px;
       min-height: 44px;
     }
-    media-gallery[data-presentation='carousel'] .slideshow-controls__thumbnail img {
+    media-gallery .slideshow-controls__thumbnail img {
       object-fit: contain;
       background: #fff;
     }
