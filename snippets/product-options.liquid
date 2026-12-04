@@ -1,4 +1,8 @@
 {% liquid
+  assign fixed_black = false
+  if bundle_unit and product.handle != 'faja-moldeadora-invisible-nuvel'
+    assign fixed_black = true
+  endif
   assign variants = product.variants
   if product.handle == 'faja-moldeadora-invisible-nuvel'
     assign variants = variants | reject: 'option2', '3XL' | reject: 'option2', 'XXXL'
@@ -39,12 +43,17 @@
             {% assign size = parts.last | remove: ')' | strip %}
           {% endif %}
         {% endif %}
+        {% if fixed_black %}
+          {% assign color_key = raw_color | downcase | strip %}
+          {% unless color_key == 'black' or color_key == 'negro' %}{% continue %}{% endunless %}
+        {% endif %}
         <option value="{{ variant.id }}" data-price="{{ variant.price }}" data-nuvel-variant="{{ variant.id }}" data-variant-id="{{ variant.id }}" data-option-value-id="{{ value.id }}"
           data-lot="{% if product.options.size == 3 %}{% for val in variant.options %}{% unless forloop.index0 == size_index or forloop.index0 == color_index %}{{ val | escape }}{% endunless %}{% endfor %}{% endif %}" data-raw="{{ raw_color | escape }}" data-size="{{ size | escape }}"
           {% unless variant.available %}disabled{% endunless %} {% if variant.id == selected_id %}selected{% endif %}>{{ variant.title | escape }}</option>
       {% endfor %}
     </select>
   </label>
+  {% if fixed_black %}<p class="nv-fixed-color">Color: Negro</p>{% endif %}
   <div data-options-ui></div>
   {% if product.handle == 'faja-moldeadora-invisible-nuvel' and bundle_unit != true %}
     <div class="nuvel-cut-description">

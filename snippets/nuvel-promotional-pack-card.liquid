@@ -27,6 +27,11 @@
 {% endunless %}
 {% stylesheet %}
   [data-promo-pack] { width:100%; min-width:0; }
+  [data-promo-pack] > .nv-bundle-choices { margin-top:10px; padding:14px; border:1px solid #e7e4df; border-radius:8px; background:#faf9f7; }
+  [data-promo-pack] .nv-bundle-unit:first-child { margin-top:0; padding-top:0; border-top:0; }
+  [data-promo-pack] .nv-bundle-unit [data-options-ui] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  [data-promo-pack] .nv-bundle-axis:has(select[aria-label='Talla']) { grid-column:1 / -1; }
+  [data-promo-pack] .nv-fixed-color { margin:4px 0 0; color:#666; font-size:12px; }
   [data-promo-pack] .nv-price s { display:block; color:#666; font-size:12px; font-weight:400; }
   .nbf-stack :is([data-code='NUVELCOMPLETO4'], [data-code='NUVEL3FAJAS']) .nv-thumbs { display:grid; grid-template-columns:repeat(2,34px); justify-content:center; gap:4px; }
   @media (max-width:749px) {
