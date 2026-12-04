@@ -28,6 +28,9 @@
   # Full image grid on desktop; swipeable gallery with thumbnails on mobile.
   assign media_presentation = 'grid'
   assign nuvel_controls_style = 'thumbnails'
+  # Featured-product blocks do not expose column/gap settings; match the product page.
+  assign media_columns = block_settings.media_columns | default: 'two'
+  assign image_gap = block_settings.image_gap | default: 4
   assign selected_product = closest.product
   assign selected_variant_media = selected_product.selected_or_first_available_variant.featured_media
 
@@ -196,13 +199,13 @@
 
   # Determine if we're in single column mode (carousel or grid with one column)
   assign is_single_column = false
-  if media_presentation == 'carousel' or sorted_media.size == 1 or media_presentation == 'grid' and block_settings.media_columns == 'one'
+  if media_presentation == 'carousel' or sorted_media.size == 1 or media_presentation == 'grid' and media_columns == 'one'
     assign is_single_column = true
   endif
 
   # Check if we need both sizes (for large first image in two-column grid)
   assign needs_both_sizes = false
-  if media_presentation == 'grid' and block_settings.media_columns == 'two' and block_settings.large_first_image
+  if media_presentation == 'grid' and media_columns == 'two' and block_settings.large_first_image
     assign needs_both_sizes = true
   endif
 
@@ -449,8 +452,8 @@
       spacing-style
       sticky-content
       {% if media_presentation == 'grid' %}
-        media-gallery--{{ block_settings.media_columns }}-column
-        {% if block_settings.media_columns == "two" and block_settings.large_first_image%}media-gallery--large-first-image{% endif %}
+        media-gallery--{{ media_columns }}-column
+        {% if media_columns == "two" and block_settings.large_first_image%}media-gallery--large-first-image{% endif %}
       {% endif %}
       media-gallery--{{ media_presentation }}
       {% if nuvel_controls_style == 'hint' %}
@@ -463,7 +466,7 @@
         media-gallery--constrain-with-thumbnails
       {% endif %}
     "
-    style="{% render 'spacing-style', settings: block_settings %} --thumbnail-width: {{ block_settings.thumbnail_width }}px; --media-radius: {{ block_settings.media_radius }}px;{% if icons_style contains 'large' %} --slideshow-icon-padding: 0px;{% endif %}--image-gap: {{ block_settings.image_gap }}px;{% unless block_settings.aspect_ratio == 'adapt' %} --gallery-aspect-ratio: {{ block_settings.aspect_ratio }};{% endunless %}{% if constrained_gallery_extra_height != blank %} --constrained-gallery-extra-height: calc({{ constrained_gallery_extra_height }});{% endif %}"
+    style="{% render 'spacing-style', settings: block_settings %} --thumbnail-width: {{ block_settings.thumbnail_width }}px; --media-radius: {{ block_settings.media_radius }}px;{% if icons_style contains 'large' %} --slideshow-icon-padding: 0px;{% endif %}--image-gap: {{ image_gap }}px;{% unless block_settings.aspect_ratio == 'adapt' %} --gallery-aspect-ratio: {{ block_settings.aspect_ratio }};{% endunless %}{% if constrained_gallery_extra_height != blank %} --constrained-gallery-extra-height: calc({{ constrained_gallery_extra_height }});{% endif %}"
     data-presentation="{{ media_presentation }}"
     {{ block_shopify_attributes }}
   >

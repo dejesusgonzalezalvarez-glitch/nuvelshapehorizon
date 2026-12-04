@@ -42,8 +42,8 @@
     {% if product.handle == 'faja-moldeadora-invisible-nuvel' %}
       {% if settings.nuvel_new_packs_enabled %}
         {% assign unit = product.selected_or_first_available_variant.price %}
-        {% assign separate = unit | times: 3 %}
-        {% render 'nuvel-promotional-pack-card', product: product, title: '3 fajas', kind: 1, pieces: 3, offer: 7980, separate: separate, code: 'NUVEL3FAJAS' %}
+        {% assign separate = unit | times: 4 %}
+        {% render 'nuvel-promotional-pack-card', product: product, fourth: product, title: '3 fajas + 1 faja gratis', kind: 1, pieces: 4, offer: 7980, separate: separate, code: 'NUVEL3FAJAS' %}
         {% assign separate = unit | plus: companion.price | plus: extra.price %}
         {% render 'nuvel-promotional-pack-card', product: product, second: companion, third: extra, title: 'Faja + braga + top', kind: 2, pieces: 3, offer: 8490, separate: separate, code: 'NUVELLOOK3' %}
         {% assign dress = all_products['womens-shapewear-dress-jumpsuit'] %}

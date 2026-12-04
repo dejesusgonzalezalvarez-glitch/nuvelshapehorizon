@@ -27,9 +27,9 @@
 {% stylesheet %}
   [data-promo-pack] { width:100%; min-width:0; }
   [data-promo-pack] .nv-price s { display:block; color:#666; font-size:12px; font-weight:400; }
-  .nbf-stack [data-code='NUVELCOMPLETO4'] .nv-thumbs { display:grid; grid-template-columns:repeat(2,34px); justify-content:center; gap:4px; }
+  .nbf-stack :is([data-code='NUVELCOMPLETO4'], [data-code='NUVEL3FAJAS']) .nv-thumbs { display:grid; grid-template-columns:repeat(2,34px); justify-content:center; gap:4px; }
   @media (max-width:749px) {
-    .nbf-stack [data-code='NUVELCOMPLETO4'] .nv-thumbs { grid-template-columns:repeat(2,24px); gap:4px; }
+    .nbf-stack :is([data-code='NUVELCOMPLETO4'], [data-code='NUVEL3FAJAS']) .nv-thumbs { grid-template-columns:repeat(2,24px); gap:4px; }
   }
   .nbf-stack nuvel-pack-action > form > [data-promo-pack].nv-kind-1 { order:7; }
   .nbf-stack nuvel-pack-action > form > [data-promo-pack].nv-kind-2 { order:8; }
