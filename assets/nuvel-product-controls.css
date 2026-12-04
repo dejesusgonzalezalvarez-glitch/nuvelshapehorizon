@@ -22,7 +22,7 @@
 .nv-price { text-align:end; display:grid; font-weight:600; }
 .nv-price small,.nv-save { color:var(--green); }
 .nv-meta { display:flex; gap:4px; align-items:center; flex-wrap:wrap; font-size:.78rem; }
-.nv-save { border-radius:8px; padding:2px 4px; background:var(--green-bg); white-space:nowrap; }
+.nv-save { display:inline-flex; align-items:center; border-radius:6px; padding:4px 8px; background:#f4eadb; color:#5b4630; font-size:12px; font-weight:600; line-height:1.3; letter-spacing:0; text-transform:none; white-space:nowrap; }
 .nv-popular { position:absolute; top:-8px; right:8px; background:var(--ink); color:white; border-radius:8px; padding:1px 6px; font-size:.7rem; }
 .nv-pack strong { font-weight:600; }
 @media(max-width:420px){.nv-pack{gap:5px;grid-template-columns:12px 40px minmax(0,1fr) auto}.nv-price{font-size:.9rem}.nv-thumbs{width:40px}}
@@ -33,7 +33,7 @@
 .nv-thumbs img { width:34px; height:48px; padding:3px; background:#fff; border:1px solid white; border-radius:7px; }
 .nv-thumbs img + img { margin-left:-8px; }
 .nv-price s { font-size:.8rem; margin-inline-start:.25em; }
-.nv-save,.nv-popular { border-radius:99px; }
+.nv-popular { border-radius:99px; }
 @media(max-width:420px){.nv-pack{grid-template-columns:12px auto minmax(0,1fr) auto;gap:6px;padding:12px 8px}.nv-thumbs img{width:24px;height:38px}.nv-price>span{display:flex;flex-wrap:wrap;justify-content:flex-end}.nv-price{max-width:90px}}
 
 .nv-pack-action {display:flex;align-items:stretch;gap:8px}
