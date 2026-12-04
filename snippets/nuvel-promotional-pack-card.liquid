@@ -17,7 +17,7 @@
   <div class="nv-kind-{{ kind }}" data-promo-pack data-code="{{ code }}" data-price="{{ offer }}" data-label="{{ title | escape }}">
     <label class="nv-pack">
       {% if code == 'NUVEL3FAJAS' %}<span class="nbf-offer__seal">{{ settings.nuvel_bf_sello | escape }}</span>{% endif %}
-      <input type="radio" name="id" value="promo-{{ kind }}" data-price="{{ offer | money | escape }}" data-promotional>
+      <input type="radio" name="id" value="promo-{{ kind }}" data-price="{{ offer | money | escape }}" data-promotional{% if code == 'NUVEL3FAJAS' %} checked{% endif %}>
       <span class="nv-thumbs">{% render 'nuvel-pack-foto', product: product %}{% assign photo2 = second | default: product %}{% render 'nuvel-pack-foto', product: photo2 %}{% assign photo3 = third | default: product %}{% render 'nuvel-pack-foto', product: photo3 %}{% if fourth != blank %}{% render 'nuvel-pack-foto', product: fourth %}{% endif %}</span>
       <span><strong>{{ title | escape }}</strong><span class="nv-meta">{{ pieces }} prendas</span><span class="nv-save">Ahorras {{ separate | minus: offer | money }}</span></span>
       <span class="nv-price">{{ offer | money }}<s>{{ separate | money }}</s></span>

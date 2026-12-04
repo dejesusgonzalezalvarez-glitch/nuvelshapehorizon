@@ -21,7 +21,7 @@
     {% for quantity in (1..2) %}
       <div class="nbf-offer__card {% if quantity == 1 %}nbf-offer__card--one{% else %}nbf-offer__card--best{% endif %}">
         <label class="nbf-offer__heading">
-          <input type="radio" name="nbf-qty-{{ form_id }}" data-inline-offer-choice value="{{ quantity }}"{% if quantity == 2 %} checked{% endif %}>
+          <input type="radio" name="nbf-qty-{{ form_id }}" data-inline-offer-choice value="{{ quantity }}"{% if quantity == 2 and settings.nuvel_new_packs_enabled == false %} checked{% endif %}>
           <span class="nv-thumbs nbf-offer__thumbs">{% for position in (1..quantity) %}{% render 'nuvel-pack-foto', product: product %}{% endfor %}</span>
           <span class="nbf-offer__name">{% if quantity == 1 %}{{ settings.nuvel_bf_una | escape }}{% else %}{{ settings.nuvel_bf_dos | escape }}{% endif %}</span>
           <span class="nbf-offer__price">{% if quantity == 1 %}{{ unit | money }}{% else %}{{ two_offer | money }} <s>{{ two_regular | money }}</s>{% endif %}</span>
