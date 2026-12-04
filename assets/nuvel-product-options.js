@@ -1,6 +1,6 @@
 import { purchasePack } from './nuvel-promotional-pack.js';
 import { bundlePrice } from './nuvel-bundle-pricing.js';
-import { sharedSizes, variantsAtSize } from './nuvel-bundle-sizes.js';
+import { sharedSizes, variantsAtSize, normalizeSize, bundleSize } from './nuvel-bundle-sizes.js';
 const palette = [
   ['Negro', '#1d1d1f', /\b(black|negro)\b/i],
   ['Beige', '#d9c7b0', /\b(skin(?:tone)?|beige|nude)\b/i],
@@ -20,7 +20,7 @@ class NuvelProductOptions extends HTMLElement {
       if (records.some(r => !this.querySelector('[data-options-ui]')?.contains(r.target))) this.draw();
     });
     this.observer.observe(this, {subtree:true, childList:true, attributes:true, attributeFilter:['selected','disabled']});
-    if (this.hasAttribute('data-bundle-unit')) {this.draw();return;}
+    if (this.hasAttribute('data-bundle-unit')) {this.draw();queueMicrotask(()=>this.bundlePeers().forEach(peer=>peer.draw()));return;}
     this.mediaObserver = new MutationObserver(() => {
       cancelAnimationFrame(this.mediaFrame);
       this.mediaFrame = requestAnimationFrame(() => this.syncCutMedia());
@@ -42,7 +42,7 @@ class NuvelProductOptions extends HTMLElement {
 
   bundlePeers() {
     const scope=this.closest('.nv-bundle-choices');
-    return scope ? Array.from(scope.querySelectorAll('nuvel-product-options')).filter(peer=>peer.dataset.productHandle===this.dataset.productHandle) : [this];
+    return scope ? Array.from(scope.querySelectorAll('nuvel-product-options')) : [this];
   }
 
   sizeGroups(peers) {
@@ -122,37 +122,49 @@ class NuvelProductOptions extends HTMLElement {
       const style = /\bt back\b/i.test(raw) ? 'Tanga' : /\btriangle\b/i.test(raw) ? 'Braguita' : '';
       return {option, color:color?.[0] || raw, hex:color?.[1], style, size:option.dataset.size, lot:option.dataset.lot || lot?.[1] || '1'};
     });
-    const current = items.find(item => item.option.selected) || items[0];
-    if (!current) return;
     const peers=this.hasAttribute('data-bundle-unit') ? this.bundlePeers() : [this];
     const shared=peers.length>1;
+    if(shared) {
+      const common=sharedSizes(this.sizeGroups(peers));
+      const firstSize=normalizeSize(peers[0].querySelector('select[data-bundle-variant]').selectedOptions[0]?.dataset.size);
+      const size=common.includes(firstSize)?firstSize:common[0];
+      if(size) variantsAtSize(this.sizeGroups(peers),size).forEach((id,index)=>{peers[index].querySelector('select[data-bundle-variant]').value=id;});
+    }
+    const current = items.find(item => item.option.selected) || items[0];
+    if (!current) return;
+    const productPeers=peers.filter(peer=>peer.dataset.productHandle===this.dataset.productHandle);
+    const unit=this.closest('.nv-bundle-unit');
+    if(unit) unit.hidden=productPeers[0]!==this;
     const focusKey = ui.contains(document.activeElement) ? document.activeElement.dataset.key : null;
     ui.replaceChildren();
     this.querySelector('[data-fallback]').hidden = true;
     const group = (label, values, selected, match, colorGroup=false) => {
       if (this.hasAttribute('data-bundle-unit')) {
         if (label==='Talla' && peers[0]!==this) return;
-        if (label==='Talla' && shared) values=sharedSizes(this.sizeGroups(peers));
+        const common=sharedSizes(this.sizeGroups(peers));
+        if (label==='Talla') {values=['S','M','L','XL','2XL'];selected=normalizeSize(selected);}
         const wrap = document.createElement('label');
         wrap.className = 'nv-bundle-axis';
-        const name = document.createElement('span'); name.textContent = label==='Talla'&&shared ? 'Talla de todas las fajas' : label;
+        const name = document.createElement('span'); name.textContent = label==='Talla' ? 'Selecciona tu talla' : label;
         const field = document.createElement('select'); field.setAttribute('aria-label',label);
         for (const value of values) {
           const option = document.createElement('option'); option.value=value;option.textContent=value;option.selected=value===selected;
-          option.disabled=!items.some(item=>match(item,value)&&!item.option.disabled&&(!shared||label==='Talla'||item.size===current.size));field.append(option);
+          option.disabled=label==='Talla' ? !common.includes(value) : !items.some(item=>match(item,value)&&!item.option.disabled&&(!shared||normalizeSize(item.size)===normalizeSize(current.size)));field.append(option);
         }
         field.addEventListener('change',event=>{
           event.stopPropagation();
-          if (label==='Talla'&&shared) {
+          if (label==='Talla') {
             const ids=variantsAtSize(this.sizeGroups(peers),field.value);
-            peers.forEach((peer,index)=>{peer.querySelector('select[data-bundle-variant]').value=ids[index];peer.draw();});
+            peers.forEach((peer,index)=>{peer.querySelector('select[data-bundle-variant]').value=ids[index];});
+            peers.forEach(peer=>peer.draw());
             select.dispatchEvent(new Event('change',{bubbles:true}));return;
           }
           const candidates=items.filter(item=>match(item,field.value)&&!item.option.disabled&&(!shared||item.size===current.size));
           const next=candidates.find(item=>item.size===current.size&&item.style===current.style)
             || candidates.find(item=>item.size===current.size)||candidates[0];
           if(!next)return;
-          select.value=next.option.value;select.dispatchEvent(new Event('change',{bubbles:true}));peers.forEach(peer=>peer.draw());
+          productPeers.forEach(peer=>{peer.querySelector('select[data-bundle-variant]').value=next.option.value;});
+          select.dispatchEvent(new Event('change',{bubbles:true}));peers.forEach(peer=>peer.draw());
           if(next.style!==current.style)this.syncCutMedia(next.style);
         });
         wrap.append(name,field);ui.append(wrap);return;
@@ -241,7 +253,7 @@ class NuvelPackAction extends HTMLElement {
     }
     const group = choice.closest('[data-component-pack]');
     if (group) {
-      const cents = Array.from(group.querySelectorAll('select')).reduce((sum,s) => sum + Number(s.selectedOptions[0].dataset.price),0);
+      const cents = Array.from(group.querySelectorAll('select[data-bundle-variant]')).reduce((sum,s) => sum + Number(s.selectedOptions[0].dataset.price),0);
       const money = new Intl.NumberFormat('es-ES',{style:'currency',currency:this.querySelector('form').dataset.currency || 'EUR'});
       choice.dataset.price = money.format(cents / 100);
       group.querySelector('[data-unit]').textContent = choice.dataset.price;
@@ -261,8 +273,10 @@ class NuvelPackAction extends HTMLElement {
     status.textContent = 'Comprobando el precio y añadiendo tu pack…';
     try {
       const quantities = new Map();
-      for (const select of group.querySelectorAll('select[data-bundle-variant]')) quantities.set(select.value,(quantities.get(select.value)||0)+1);
-      await purchasePack({items:Array.from(quantities,([id,quantity])=>({id:Number(id),quantity})),expected:Number(group.dataset.price),code:group.dataset.code,label:group.dataset.label});
+      const fields=Array.from(group.querySelectorAll('select[data-bundle-variant]'));
+      const size=bundleSize(fields.map(field=>field.selectedOptions[0].dataset.size));
+      for (const select of fields) quantities.set(select.value,(quantities.get(select.value)||0)+1);
+      await purchasePack({items:Array.from(quantities,([id,quantity])=>({id:Number(id),quantity,properties:{'Talla del bundle':size}})),expected:Number(group.dataset.price),code:group.dataset.code,label:group.dataset.label});
       location.assign(checkout ? (window.Shopify?.routes?.root || '/') + 'checkout' : form.dataset.cart);
     } catch (error) {status.textContent=error.message;this.buying=false;}
   };
@@ -280,11 +294,13 @@ class NuvelPackAction extends HTMLElement {
       if (button.disabled) return;
       button.disabled = true;
       const quantities = new Map();
-      for (const field of choice.closest('[data-component-pack]').querySelectorAll('select')) {
+      const fields=Array.from(choice.closest('[data-component-pack]').querySelectorAll('select[data-bundle-variant]'));
+      for (const field of fields) {
         quantities.set(field.value,(quantities.get(field.value)||0)+Number(form.elements.quantity.value));
       }
       try {
-        const response = await fetch(form.action+'.js',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({items:Array.from(quantities,([id,quantity])=>({id,quantity}))})});
+        const size=bundleSize(fields.map(field=>field.selectedOptions[0].dataset.size));
+        const response = await fetch(form.action+'.js',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({items:Array.from(quantities,([id,quantity])=>({id,quantity,properties:{'Talla del bundle':size}}))})});
         if (!response.ok) throw Error('Comprueba las tallas y la disponibilidad del pack.');
         location.assign(form.dataset.cart);
       } catch (error) {form.querySelector('[role=status]').textContent=error.message; button.disabled=false;}

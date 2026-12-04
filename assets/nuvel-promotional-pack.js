@@ -17,7 +17,7 @@ export async function purchasePack({fetch: request = globalThis.fetch, items, ex
   try {
     // Each component keeps its original variant ID, stock and fulfilment connection.
     added = true;
-    await api('cart/add.js',{items:items.map(item=>({...item,properties:{Pack:label,_nuvel_pack_id:packId}}))});
+    await api('cart/add.js',{items:items.map(item=>({...item,properties:{...item.properties,Pack:label,_nuvel_pack_id:packId}}))});
     const cart = await api('cart/update.js',{discount:[...new Set([...previousCodes,code])].join(',')});
     const lines = cart.items.filter(item=>item.properties?._nuvel_pack_id === packId);
     const actual = lines.reduce((sum,item)=>sum+item.final_line_price,0);

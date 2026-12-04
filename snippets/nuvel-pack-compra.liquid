@@ -25,29 +25,9 @@
         endif
         assign first_choice = true
       %}
-      <label>
-        {% if second != blank %}{{ item.title | escape }}{% else %}Unidad {{ position }}{% endif %}
-        <select>
-          {% assign pack_variants = item.variants %}
-          {% if item.handle == 'faja-moldeadora-invisible-nuvel' %}
-            {% assign pack_variants = pack_variants | reject: 'option2', '3XL' | reject: 'option2', 'XXXL' %}
-          {% endif %}
-          {% for variant in pack_variants %}
-            {% unless variant.available %}{% continue %}{% endunless %}
-            {% if item.handle == 'sujetador-corrector-postura' %}
-              {% unless variant.option1 contains '1 Sujetador' %}{% continue %}{% endunless %}
-            {% endif %}
-
-            {% if first_choice %}
-              {% assign pack_total = pack_total | plus: variant.price %}
-
-              {% assign first_choice = false %}
-            {% endif %}
-            <option value="{{ variant.id }}" data-price="{{ variant.price }}">{% render 'nuvel-opcion', value: variant.title %} · {{ variant.price | money }}</option>
-          {% endfor %}
-        </select>
-        {% if first_choice %}{% assign pack_available = false %}{% endif %}
-      </label>
+      {% assign pack_total = pack_total | plus: item.selected_or_first_available_variant.price %}
+      <div class="nv-bundle-unit"><strong>{{ item.title | escape }}</strong>{% render 'product-options', product: item, bundle_unit: true %}</div>
+      {% unless item.available %}{% assign pack_available = false %}{% endunless %}
     {% endfor %}
     {% endcapture %}
     <summary>
@@ -63,7 +43,7 @@
         <span>Agotado</span>
       {% endif %}
     </summary>
-    {{ pack_choices }}
+    <div class="nv-bundle-choices">{{ pack_choices }}</div>
     {% if pack_available %}
       <button type="button" class="button" data-add-pack disabled>Añadir pack al carrito</button>
     {% else %}

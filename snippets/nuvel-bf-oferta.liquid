@@ -35,7 +35,7 @@
         </div>
       </div>
     {% endfor %}
-    <small class="nbf-offer__terms">Elige una talla para todas las fajas y el color y corte de cada una. La segunda tiene un 50 % de descuento por pedido.</small>
+    <small class="nbf-offer__terms">Una sola talla, color y corte para todas las fajas del bundle. La segunda tiene un 50 % de descuento por pedido.</small>
     <small class="nbf-offer__terms">Braguita: cubre los glúteos. Tanga: deja los glúteos más descubiertos.</small>
     <span role="status" aria-live="polite"></span>
   </fieldset>
@@ -61,6 +61,7 @@
   .nv-bundle-axis { display:grid; gap:4px; margin:0; font-size:12px; min-width:0; }
   .nv-bundle-axis select { min-width:0; width:100%; min-height:44px; padding:8px 4px; border:1px solid #ccc; border-radius:6px; background:#fff; color:#111; font:inherit; }
   .nv-bundle-unit nuvel-product-options { margin:0; }
+  .nv-bundle-unit[hidden] { display:none; }
   .product-information:has(nuvel-inline-offer[data-ready]) variant-picker { display:none; }
   .shopify-section:has(nuvel-inline-offer[data-ready]) sticky-add-to-cart { display:none !important; }
 

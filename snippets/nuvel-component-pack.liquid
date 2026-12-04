@@ -4,19 +4,9 @@
   {% for pos in (1..qty) %}
     {% assign item = product %}
     {% if pos == 2 %}{% assign item = second %}{% elsif pos == 3 %}{% assign item = third %}{% endif %}
-    {% assign first = true %}
-    {% capture default_choice %}{% render 'nuvel-selected-variant-id', product: item %}{% endcapture %}
-    {% assign default_choice_id = default_choice | plus: 0 %}
-    <label>{{ item.title | escape }}<select>
-      {% for v in item.variants %}
-        {% unless v.available %}{% continue %}{% endunless %}
-        {% if v.title contains '3XL' or v.title contains 'XXXL' %}{% continue %}{% endif %}
-        {% if item.handle == 'sujetador-corrector-postura' %}{% unless v.option1 contains '1 Sujetador' %}{% continue %}{% endunless %}{% endif %}
-        {% if first %}{% assign total = total | plus: v.price %}{% assign first = false %}{% endif %}
-        <option value="{{ v.id }}" data-price="{{ v.price }}"{% if v.id == default_choice_id %} selected{% endif %}>{% render 'nuvel-opcion', value: v.title %}</option>
-      {% endfor %}
-    </select></label>
-    {% if first %}{% assign unavailable = true %}{% endif %}
+    {% assign total = total | plus: item.selected_or_first_available_variant.price %}
+    <div class="nv-bundle-unit"><strong>{{ item.title | escape }}</strong>{% render 'product-options', product: item, bundle_unit: true %}</div>
+    {% unless item.available %}{% assign unavailable = true %}{% endunless %}
   {% endfor %}
 {% endcapture %}
 {% unless unavailable %}
@@ -34,7 +24,7 @@
   <span class="nv-price"><span data-unit>{{ total | money }}</span></span>
   {% if kind == 1 and nv_bf == false %}<span class="nv-popular">MÁS ELEGIDO</span>{% endif %}
 </label>
-<details class="nv-pack-sizes"><summary>Elegir tallas del pack</summary>{{ choices }}</details>
+<details class="nv-pack-sizes"><summary>Elegir opciones del pack</summary><div class="nv-bundle-choices">{{ choices }}</div></details>
 </div>
 {% endunless %}
 

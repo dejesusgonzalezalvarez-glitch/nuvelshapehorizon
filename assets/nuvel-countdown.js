@@ -158,8 +158,11 @@
     const group = choice.closest('[data-component-pack]');
     if (!group) return [{ id: Number(choice.value), quantity: qty }];
     const map = new Map();
-    group.querySelectorAll('select').forEach((select) => map.set(select.value, (map.get(select.value) || 0) + qty));
-    return Array.from(map, ([id, quantity]) => ({ id: Number(id), quantity }));
+    const fields=Array.from(group.querySelectorAll('select[data-bundle-variant]'));
+    const sizes=[...new Set(fields.map(field=>field.selectedOptions[0].dataset.size.replace(/^XXL$/,'2XL')))];
+    if(sizes.length!==1) throw new Error('Elige una talla para todo el bundle.');
+    fields.forEach((select) => map.set(select.value, (map.get(select.value) || 0) + qty));
+    return Array.from(map, ([id, quantity]) => ({ id: Number(id), quantity, properties:{'Talla del bundle':sizes[0]} }));
   };
 
   const ensureShield = (stack) => {

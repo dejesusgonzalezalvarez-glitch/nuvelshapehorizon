@@ -1,8 +1,10 @@
+import { bundleSize } from './nuvel-bundle-sizes.js';
+
 class NuvelPackCompra extends HTMLElement {
   connectedCallback() {
     this.button = this.querySelector('[data-add-pack]');
     if (!this.button) return;
-    this.selects = Array.from(this.querySelectorAll('select'));
+    this.selects = Array.from(this.querySelectorAll('select[data-bundle-variant]'));
     this.money = new Intl.NumberFormat('es-ES', {
       style: 'currency', currency: this.dataset.currency || 'EUR',
     });
@@ -31,6 +33,8 @@ class NuvelPackCompra extends HTMLElement {
     for (const { value } of this.selects) quantities.set(value, (quantities.get(value) || 0) + 1);
     const items = Array.from(quantities, ([id, quantity]) => ({ id, quantity }));
     try {
+      const size=bundleSize(this.selects.map(select=>select.selectedOptions[0].dataset.size));
+      items.forEach(item=>{item.properties={'Talla del bundle':size};});
       const response = await fetch(this.dataset.add, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
