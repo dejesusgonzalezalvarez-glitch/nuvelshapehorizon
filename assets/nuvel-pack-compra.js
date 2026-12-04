@@ -1,4 +1,4 @@
-import { bundleSize } from './nuvel-bundle-sizes.js';
+import { bundleSize } from './nuvel-bundle-sizes.js?v=global-size-2';
 
 class NuvelPackCompra extends HTMLElement {
   connectedCallback() {

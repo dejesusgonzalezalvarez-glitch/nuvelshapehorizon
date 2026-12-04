@@ -1,6 +1,6 @@
-import { purchasePack } from './nuvel-promotional-pack.js';
+import { purchasePack } from './nuvel-promotional-pack.js?v=global-size-2';
 import { bundlePrice } from './nuvel-bundle-pricing.js';
-import { sharedSizes, variantsAtSize, normalizeSize, bundleSize } from './nuvel-bundle-sizes.js';
+import { sharedSizes, variantsAtSize, normalizeSize, bundleSize } from './nuvel-bundle-sizes.js?v=global-size-2';
 const palette = [
   ['Negro', '#1d1d1f', /\b(black|negro)\b/i],
   ['Beige', '#d9c7b0', /\b(skin(?:tone)?|beige|nude)\b/i],

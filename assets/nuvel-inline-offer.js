@@ -1,4 +1,4 @@
-import { bundleSize } from './nuvel-bundle-sizes.js';
+import { bundleSize } from './nuvel-bundle-sizes.js?v=global-size-2';
 
 export function bundleItems(values) {
   if (!values.length) throw new Error('Elige las opciones de cada prenda.');
