@@ -145,7 +145,7 @@ class NuvelProductOptions extends HTMLElement {
         if (label==='Talla') {values=['S','M','L','XL','2XL'];selected=normalizeSize(selected);}
         const wrap = document.createElement('label');
         wrap.className = 'nv-bundle-axis';
-        const name = document.createElement('span'); name.textContent = label==='Talla' ? 'Talla para todo el bundle' : label;
+        const name = document.createElement('span'); name.textContent = label==='Talla' && shared ? 'Talla para todo el bundle' : label;
         const field = document.createElement('select'); field.setAttribute('aria-label',label);
         for (const value of values) {
           const option = document.createElement('option'); option.value=value;option.textContent=value;option.selected=value===selected;
