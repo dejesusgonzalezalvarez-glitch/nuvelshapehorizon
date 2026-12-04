@@ -41,7 +41,6 @@
     {%- case version -%}
       {%- when 'grande' -%}
         <p class="nbf__title">{{ settings.nuvel_bf_titulo }}</p>
-        <p class="nbf__sub" data-nbf-title>{% if settings.nuvel_bf_repetir %}Este ciclo se renueva en{% else %}{{ settings.nuvel_bf_fase1 | escape }}{% endif %}</p>
         <span class="visually-hidden" role="timer" aria-live="off" data-nbf-timer></span>
         <div class="nbf__clock-row" aria-hidden="true">
           <div class="nbf__unit nbf__col--d"><span class="nbf__tile" data-u="d">00</span><span class="nbf__lab">{{ 'nuvel.black_friday.dias' | t }}</span></div>
