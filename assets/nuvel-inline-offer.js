@@ -1,4 +1,4 @@
-import { bundleSize } from './nuvel-bundle-sizes.js?v=global-size-2';
+import { bundleSize } from './nuvel-bundle-sizes.js?v=pack-terms-3';
 
 export function bundleItems(values) {
   if (!values.length) throw new Error('Elige las opciones de cada prenda.');
@@ -39,7 +39,7 @@ if (typeof HTMLElement !== 'undefined') {
         const selects = Array.from(card.querySelectorAll('select[data-bundle-variant]'));
         if (selects.some(select=>!select.selectedOptions[0] || select.selectedOptions[0].disabled)) throw new Error('Elige una variante disponible para cada prenda.');
         const size=bundleSize(selects.map(select=>select.selectedOptions[0].dataset.size));
-        const items = bundleItems(selects.map(select=>select.value)).map(item=>({...item,properties:{'Talla del bundle':size}}));
+        const items = bundleItems(selects.map(select=>select.value)).map(item=>({...item,properties:{'Talla del pack':size}}));
         const root = window.Shopify?.routes?.root || '/';
         const response = await fetch(root+'cart/add.js',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({items})});
         if (!response.ok) {

@@ -160,9 +160,9 @@
     const map = new Map();
     const fields=Array.from(group.querySelectorAll('select[data-bundle-variant]'));
     const sizes=[...new Set(fields.map(field=>field.selectedOptions[0].dataset.size.replace(/^XXL$/,'2XL')))];
-    if(sizes.length!==1) throw new Error('Elige una talla para todo el bundle.');
+    if(sizes.length!==1) throw new Error('Elige una talla para todo el pack.');
     fields.forEach((select) => map.set(select.value, (map.get(select.value) || 0) + qty));
-    return Array.from(map, ([id, quantity]) => ({ id: Number(id), quantity, properties:{'Talla del bundle':sizes[0]} }));
+    return Array.from(map, ([id, quantity]) => ({ id: Number(id), quantity, properties:{'Talla del pack':sizes[0]} }));
   };
 
   const ensureShield = (stack) => {

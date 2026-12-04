@@ -1,6 +1,6 @@
 import { purchasePack } from './nuvel-promotional-pack.js?v=global-size-2';
 import { bundlePrice } from './nuvel-bundle-pricing.js';
-import { sharedSizes, variantsAtSize, normalizeSize, bundleSize } from './nuvel-bundle-sizes.js?v=global-size-2';
+import { sharedSizes, variantsAtSize, normalizeSize, bundleSize } from './nuvel-bundle-sizes.js?v=pack-terms-3';
 const palette = [
   ['Negro', '#1d1d1f', /\b(black|negro)\b/i],
   ['Beige', '#d9c7b0', /\b(skin(?:tone)?|beige|nude)\b/i],
@@ -145,7 +145,7 @@ class NuvelProductOptions extends HTMLElement {
         if (label==='Talla') {values=['S','M','L','XL','2XL'];selected=normalizeSize(selected);}
         const wrap = document.createElement('label');
         wrap.className = 'nv-bundle-axis';
-        const name = document.createElement('span'); name.textContent = label==='Talla' && shared ? 'Talla para todo el bundle' : label;
+        const name = document.createElement('span'); name.textContent = label==='Talla' && shared ? 'Talla para todo el pack' : label;
         const field = document.createElement('select'); field.setAttribute('aria-label',label);
         for (const value of values) {
           const option = document.createElement('option'); option.value=value;option.textContent=value;option.selected=value===selected;
@@ -276,7 +276,7 @@ class NuvelPackAction extends HTMLElement {
       const fields=Array.from(group.querySelectorAll('select[data-bundle-variant]'));
       const size=bundleSize(fields.map(field=>field.selectedOptions[0].dataset.size));
       for (const select of fields) quantities.set(select.value,(quantities.get(select.value)||0)+1);
-      await purchasePack({items:Array.from(quantities,([id,quantity])=>({id:Number(id),quantity,properties:{'Talla del bundle':size}})),expected:Number(group.dataset.price),code:group.dataset.code,label:group.dataset.label});
+      await purchasePack({items:Array.from(quantities,([id,quantity])=>({id:Number(id),quantity,properties:{'Talla del pack':size}})),expected:Number(group.dataset.price),code:group.dataset.code,label:group.dataset.label});
       location.assign(checkout ? (window.Shopify?.routes?.root || '/') + 'checkout' : form.dataset.cart);
     } catch (error) {status.textContent=error.message;this.buying=false;}
   };
@@ -300,7 +300,7 @@ class NuvelPackAction extends HTMLElement {
       }
       try {
         const size=bundleSize(fields.map(field=>field.selectedOptions[0].dataset.size));
-        const response = await fetch(form.action+'.js',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({items:Array.from(quantities,([id,quantity])=>({id,quantity,properties:{'Talla del bundle':size}}))})});
+        const response = await fetch(form.action+'.js',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({items:Array.from(quantities,([id,quantity])=>({id,quantity,properties:{'Talla del pack':size}}))})});
         if (!response.ok) throw Error('Comprueba las tallas y la disponibilidad del pack.');
         location.assign(form.dataset.cart);
       } catch (error) {form.querySelector('[role=status]').textContent=error.message; button.disabled=false;}

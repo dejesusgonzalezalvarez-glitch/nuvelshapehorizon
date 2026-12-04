@@ -1912,3 +1912,8 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 /* Inicio: ilustración antes/después bajo la imagen de soporte y moldeado de la faja */
 .nuvel-ficha-antes-despues { margin: 1rem 0 0; }
 .nuvel-ficha-antes-despues img { display: block; width: 100%; height: auto; background: #fff; }
+
+/* Keep the direct payment buttons; hide the secondary payment-options link storewide. */
+more-payment-options-link,
+#more-payment-options-link,
+.shopify-payment-button__more-options { display:none !important; }

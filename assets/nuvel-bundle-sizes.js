@@ -16,6 +16,6 @@ export function variantsAtSize(groups, size) {
 
 export function bundleSize(sizes) {
   const values=[...new Set(sizes.map(normalizeSize))];
-  if(values.length!==1||!values[0]) throw new Error('Selecciona una única talla disponible para todo el bundle.');
+  if(values.length!==1||!values[0]) throw new Error('Selecciona una única talla disponible para todo el pack.');
   return values[0];
 }

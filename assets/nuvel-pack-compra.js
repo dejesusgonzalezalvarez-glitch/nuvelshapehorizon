@@ -1,4 +1,4 @@
-import { bundleSize } from './nuvel-bundle-sizes.js?v=global-size-2';
+import { bundleSize } from './nuvel-bundle-sizes.js?v=pack-terms-3';
 
 class NuvelPackCompra extends HTMLElement {
   connectedCallback() {
@@ -34,7 +34,7 @@ class NuvelPackCompra extends HTMLElement {
     const items = Array.from(quantities, ([id, quantity]) => ({ id, quantity }));
     try {
       const size=bundleSize(this.selects.map(select=>select.selectedOptions[0].dataset.size));
-      items.forEach(item=>{item.properties={'Talla del bundle':size};});
+      items.forEach(item=>{item.properties={'Talla del pack':size};});
       const response = await fetch(this.dataset.add, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
