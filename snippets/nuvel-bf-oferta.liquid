@@ -26,7 +26,7 @@
           <span class="nv-thumbs nbf-offer__thumbs">{% for position in (1..quantity) %}{% render 'nuvel-pack-foto', product: product %}{% endfor %}</span>
           <span class="nbf-offer__name">{% if quantity == 1 %}{{ settings.nuvel_bf_una | escape }}{% else %}{{ settings.nuvel_bf_dos | escape }}{% endif %}</span>
           <span class="nbf-offer__price">{% if quantity == 1 %}{{ unit | money }}{% else %}{{ two_offer | money }} <s>{{ two_regular | money }}</s>{% endif %}</span>
-          <span class="nbf-offer__save">Ahorras {% if quantity == 1 %}{{ 0 | money }}{% else %}{{ saving | money }}{% endif %}</span>
+          {% if quantity > 1 and saving > 0 %}<span class="nbf-offer__save">Ahorras {{ saving | money }}</span>{% endif %}
         </label>
         <div class="nbf-offer__options nv-bundle-choices">
           {% for position in (1..quantity) %}
